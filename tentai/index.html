@@ -1,0 +1,1074 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>【デモ版】中学理科 天体｜江原予備校</title>
+<meta name="description" content="中3理科「天体」デモ版（第1〜4講）。太陽・星・月・金星を画面で動かしながら学ぶ。赤シート、4択テスト、計算トレーニング、めたんの音声解説つき。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdf9,#17161a);--paper:light-dark(#ffffff,#211f25);--ink:light-dark(#24232b,#ecebef);--sub:light-dark(#6b6875,#a9a6b2);
+--line:light-dark(#ece6dd,#34313a);--red:light-dark(#d6273a,#ff6b7a);--redbg:light-dark(#fde9ea,#3a2026);--sheet:light-dark(#e2384a,#c42b3c);
+--green:light-dark(#2f7d5b,#6fd1a4);--greenbg:light-dark(#e6f4ec,#1d3329);--gold:light-dark(#b07a12,#e8b84c);--sea:light-dark(#dcecf7,#1d2a36);
+--blue:light-dark(#2d6cc0,#8fb8ff);--bluebg:light-dark(#e6f0fc,#1c2a40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px 120px}
+header{background:var(--red);color:#fff;padding:18px 16px 0}
+header .in{max-width:820px;margin:0 auto}
+h1{font-size:clamp(24px,5vw,34px);line-height:1.15;margin:0 0 4px;font-weight:900}
+.lead{margin:0 0 14px;font-size:14px;opacity:.92}
+.units{display:grid;gap:6px;padding-bottom:12px}
+.erarow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.units button{flex:none;border:0;border-radius:999px;padding:4px 12px 4px 4px;background:rgba(255,255,255,.18);color:#fff;font-weight:700;font-size:14px;line-height:1.3;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+.units button b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.25);font-size:14px}
+.units button[aria-selected=true]{background:var(--bg);color:var(--red)}.units button[aria-selected=true] b{background:var(--red);color:#fff}
+.txtlink{color:#fff;font-weight:900;white-space:nowrap}
+.modes{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:10px 0;border-bottom:1px solid var(--line)}
+.modes button,.modes a{flex:none;border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px;min-height:44px;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}
+.modes button[aria-selected=true]{border-color:var(--red);background:var(--red);color:#fff}
+.modes a.ext{border-color:var(--gold);color:var(--gold)}
+h2{font-size:clamp(22px,4.4vw,30px);line-height:1.25;margin:22px 0 4px}
+h3{font-size:19px;line-height:1.4;margin:0 0 8px;color:var(--red)}
+.meta{color:var(--sub);font-size:14px;margin:0 0 10px}
+.catch{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:10px 0 18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 16px}
+.card p{margin:0 0 10px}
+.point{background:var(--greenbg);border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.7;margin-top:6px}
+.point::before{content:"つながりポイント";display:block;font-weight:900;color:var(--green);font-size:13px}
+.rs{color:var(--red);font-weight:700;border-radius:4px;padding:0 2px;cursor:pointer;transition:background .15s,color .15s;-webkit-tap-highlight-color:transparent}
+.gl{border-bottom:2px dotted var(--sub);cursor:pointer}
+body.sheet .rs:not(.open){color:transparent;background:var(--sheet);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+body.sheet .rs:not(.open) rt{color:transparent}
+body.sheet .rs.open{background:var(--redbg)}
+rt{font-size:10px;color:var(--sub);font-weight:500}
+.illus{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--paper);margin:0 0 18px}
+.steps{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px}
+.steps div{flex:none;scroll-snap-align:start;display:flex;align-items:center;font-size:14px;font-weight:700;line-height:1.35}
+.steps span{background:var(--redbg);color:var(--red);border-radius:10px;padding:6px 10px;max-width:11em}
+.steps div:not(:last-child)::after{content:"→";color:var(--sub);padding:0 6px}
+.btn{border:2px solid var(--red);background:var(--paper);color:var(--red);border-radius:12px;padding:8px 14px;font-weight:700;min-height:44px}
+.btn.fill{background:var(--red);color:#fff}
+.btn.ghost{border-color:var(--line);color:var(--ink)}
+.btn.ohm{white-space:nowrap;border-color:var(--blue);color:var(--blue);min-height:40px;padding:4px 12px;font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.6}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--redbg);color:var(--red);font-weight:700}
+.scroll{overflow-x:auto}
+.qhead{display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--sub);font-size:14px}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;background:var(--red);transition:width .3s}
+.q{font-size:20px;font-weight:700;line-height:1.6;margin:0 0 14px;white-space:pre-line}
+.choices{display:grid;gap:10px}
+.choices button{text-align:left;border:2px solid var(--line);background:var(--paper);border-radius:14px;padding:12px 14px;font-size:17px;font-weight:700;min-height:52px;display:flex;gap:10px;align-items:center}
+.choices button b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:14px;color:var(--sub)}
+.choices button.ok{border-color:var(--green);background:var(--greenbg)}
+.choices button.ng{border-color:var(--red);background:var(--redbg)}
+.fb{margin:14px 0;padding:12px 14px;border-radius:12px;font-size:16px}
+.fb.ok{background:var(--greenbg)}.fb.ng{background:var(--redbg)}
+.score{font-size:clamp(44px,10vw,64px);font-weight:900;color:var(--red);line-height:1.1}
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.terms button{border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:8px 10px;text-align:left;min-height:44px;font-weight:700;line-height:1.35}
+.terms button small{display:block;color:var(--sub);font-size:12px;font-weight:500}
+.chip{display:inline-block;font-size:12px;border-radius:999px;padding:1px 9px;font-weight:700;background:var(--greenbg);color:var(--green)}
+.chip.法則{background:var(--bluebg);color:var(--blue)}
+.chip.単位{background:light-dark(#fbf1dc,#3a301c);color:var(--gold)}
+.chip.器具{background:light-dark(#e2f2f7,#18303a);color:light-dark(#1b7390,#7fd0ea)}
+.pop{position:fixed;inset:0;z-index:20;display:none;background:rgba(20,10,15,.35);align-items:flex-end;justify-content:center}
+.pop.on{display:flex}
+.pop .sheetbox{background:var(--paper);width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:18px 20px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.2);animation:up .2s ease-out;max-height:86vh;overflow-y:auto}
+@media(min-width:700px){.pop{align-items:center}.pop .sheetbox{border-radius:20px}}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.pop .sheetbox{animation:none}.rs{transition:none}}
+.pop h4{font-size:26px;margin:4px 0 0;line-height:1.3}
+.pop .rd{color:var(--sub);font-size:14px;margin:0 0 8px}
+.pop p{margin:8px 0 14px}
+.dl{margin:10px 0}.dl b{display:block;font-size:14px;color:var(--sub)}
+.more{background:var(--greenbg);border-radius:12px;padding:8px 12px}
+.rels{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.relb{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;min-height:38px}
+.exam{background:light-dark(#fbf1dc,#3a301c);border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.7;margin-top:8px}
+.exam::before{content:"テストに出る！";display:block;font-weight:900;color:var(--gold);font-size:13px}
+.mtq{border-top:1px dashed var(--line);padding:12px 0 4px}.mtq .q{font-size:17px;margin:0 0 8px}.mtq .choices button{font-size:15.5px;min-height:46px;padding:8px 12px}
+.fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:10;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.fab button{border:0;border-radius:999px;padding:12px 18px;font-weight:900;box-shadow:0 6px 20px rgba(0,0,0,.18);min-height:48px}
+.fab .main{background:var(--sheet);color:#fff;font-size:16px}
+.fab .ohmfab{background:var(--blue);color:#fff;font-size:16px}
+.secmini{border-color:var(--gold);color:var(--gold);min-height:40px;padding:4px 14px;font-size:15px}
+.burst{position:fixed;z-index:40;pointer-events:none;font-size:22px;animation:burst .9s ease-out forwards}@keyframes burst{to{transform:translate(var(--dx),var(--dy)) rotate(200deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.burst{display:none}}
+.hide{display:none!important}
+.vo{position:fixed;inset:0;z-index:25;display:none;background:var(--bg);overflow-y:auto}
+.vo.on{display:block}
+.voin{max-width:820px;margin:0 auto;padding:14px 16px 40px}
+.vohead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.vohead h4{margin:0;font-size:19px;color:var(--red);line-height:1.35}
+.vohead .btn{white-space:nowrap;flex:none}
+.credit{font-size:12px;color:var(--sub);text-align:center;margin:10px 0 0}
+.vobar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin:10px 0}.vobar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.vosub{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:14px 16px;font-size:19px;line-height:1.9;min-height:6.5em}
+.vosub .rs{cursor:default}
+.voctl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+.voctl .btn{min-width:64px}
+.vopops{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:6px 0 12px}
+.vopop{background:var(--redbg);border-radius:14px;padding:10px 14px;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+.vopop b{display:block;font-size:22px;color:var(--red);line-height:1.3}.vopop small{color:var(--sub);font-size:13px}.vopop p{margin:4px 0 0;font-size:14.5px;line-height:1.6}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+@media(prefers-reduced-motion:reduce){.vopop{animation:none}}
+.secbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:10px}
+.vobtn{border-color:var(--green);color:var(--green);min-height:40px;padding:4px 14px;font-size:15px}
+.kp{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:4px 12px}
+.kp summary{cursor:pointer;font-weight:900;color:var(--green);min-height:40px;display:flex;align-items:center}
+.kp table{margin:4px 0 10px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;font-size:14px;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.howto{font-size:14px;color:var(--sub);margin:6px 0 16px}
+.fig{margin:12px 0;background:var(--bg);border-radius:12px;padding:10px;border:1px solid var(--line)}
+.fig figcaption{font-weight:900;font-size:15px;margin-bottom:4px}
+.fig svg{display:block;width:100%;height:auto;max-width:560px;margin:0 auto}
+.fig svg text{font-family:inherit;fill:var(--ink)}
+.fig svg .w{stroke:var(--ink);stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.fig svg .bx{stroke:var(--ink);stroke-width:2.4;fill:var(--paper)}
+.fig svg .vw{fill:var(--bluebg);stroke:var(--blue);stroke-width:2}
+.fig svg .vwt{fill:var(--blue);font-weight:900}
+.fig svg .nm{font-weight:900;fill:var(--red)}
+.fig svg .gr{stroke:var(--line);stroke-width:1}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 2px}
+.fr>i{font-style:normal;padding:0 3px}.fr>i:first-child{border-bottom:2px solid currentColor}
+sub{font-size:.72em}
+/* 横幅モデル */
+.wide{background:var(--bluebg);border-radius:12px;padding:10px 14px;margin:8px 0;font-size:15.5px;line-height:1.8}
+.wide::before{content:var(--wl,"📏 電圧を「横幅」にたとえると");display:block;font-weight:900;color:var(--blue);font-size:13px}
+/* 段階解法 */
+.prob{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 16px}
+.prob.done{border-color:var(--green)}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.phead h3{margin:0;font-size:18px}
+.given{font-size:15.5px;margin:4px 0 8px;background:var(--bg);border-radius:10px;padding:6px 12px}
+.step{border-top:1px dashed var(--line);padding:10px 0 6px}
+.step.lock{opacity:.4;pointer-events:none}
+.sq{font-weight:700;font-size:16.5px}
+.sq b{color:var(--red)}
+.how{display:none;background:var(--bluebg);border-radius:10px;padding:6px 12px;font-size:15px;margin:6px 0}
+.how.on{display:block}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:18px;margin:8px 0;font-weight:700}
+.eq input{width:3.6em;font:inherit;font-weight:900;text-align:center;border:2px solid var(--ink);border-radius:6px;padding:2px 4px;background:var(--paper);color:var(--ink);min-height:38px}
+.eq input.ok{border-color:var(--green);background:var(--greenbg)}
+.eq input.ng{border-color:var(--red);background:var(--redbg)}
+.eq .tx{white-space:pre}
+.sbtn{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sbtn .btn{min-height:40px;padding:4px 12px;font-size:15px}
+.ansbadge{display:none;margin-left:auto;font-weight:900;color:var(--green);border:2px solid var(--green);background:var(--greenbg);border-radius:8px;padding:2px 12px}
+.step.solved .ansbadge{display:inline-block}
+.pfoot{display:none;margin-top:8px;font-weight:900;color:var(--green)}
+.prob.done .pfoot{display:block}
+/* オームの法則の図 */
+.tri{display:block;margin:6px auto;width:200px;max-width:60%;height:auto;touch-action:manipulation}
+.tri circle{fill:var(--paper);stroke:var(--ink);stroke-width:3}
+.tri line{stroke:var(--ink);stroke-width:3}
+.tri text{font-size:34px;font-weight:900;fill:var(--ink);cursor:pointer;text-anchor:middle;font-family:inherit}
+.tri text.hid{fill:var(--red)}
+.tri .Vc{fill:var(--red)}.tri .Ac{fill:var(--blue)}.tri .Oc{fill:var(--green)}
+.triform{font-size:26px;font-weight:900;text-align:center;margin:6px 0;min-height:1.6em}
+.trib{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.trib button{border:2px solid var(--line);background:var(--paper);border-radius:12px;padding:6px 12px;font-weight:900;min-height:44px}
+.trib button.on{border-color:var(--red);background:var(--redbg)}
+@media(max-width:600px){body{font-size:16.5px}.card{padding:14px}table{font-size:13.5px}th,td{padding:6px}.eq{font-size:16px}.eq input{width:3.2em}}
+.vosub .rs{color:var(--red)!important;background:none!important;box-shadow:none!important}
+.vosub .rs rt{color:var(--sub)!important}
+.sym{width:90px;height:34px;display:block}.sym .w{stroke:var(--ink);stroke-width:2.4;fill:none;stroke-linecap:round}.sym .bx{stroke:var(--ink);stroke-width:2.4;fill:var(--paper)}.sym text{fill:var(--ink);font-family:inherit}
+td .sym{margin:2px 0}
+
+.qfig{margin:.4rem 0 .8rem}.qfig svg{max-width:100%;height:auto;max-height:220px;display:block}
+
+.curw{margin:12px 0;padding:14px;border:2px solid var(--blue);border-radius:16px;background:var(--bluebg)}
+.curh{font-weight:900;color:var(--blue);margin-bottom:6px}.curh small{font-weight:400;color:var(--sub);font-size:.8rem}
+.curc label{display:block;font-weight:700;margin:8px 0}.curc input{width:100%;accent-color:var(--blue)}
+.curbar{display:flex;height:30px;border-radius:8px;overflow:hidden;margin:8px 0;font-weight:900;color:#fff;font-size:.85rem}.curbar span{display:grid;place-items:center;transition:width .2s}
+.curans{font-size:1.05rem;font-weight:700;padding:8px 10px;background:#fff;border-radius:10px;margin-bottom:8px}.curans .cr{color:#d6273a}.curans .cb{color:#1c5fb0}.curnote{font-size:.82rem;font-weight:400;color:var(--sub);margin-top:4px}
+
+.wb{margin:14px 0;padding:14px;border:2px dashed var(--gold,#b07a12);border-radius:16px;background:#fffaf0}
+.wbh{font-weight:900;color:var(--gold,#b07a12);margin-bottom:6px}.wbq{font-weight:700;margin:8px 0}
+.wbrows{display:grid;gap:8px;margin:8px 0}.wbr{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.wbn{font-weight:900;color:var(--red);font-size:1.15rem;min-width:1.6em}
+.wbs{min-width:9em;min-height:44px;padding:6px 12px;border:2px solid var(--ink);border-radius:10px;background:#fff;font:inherit;font-weight:900;cursor:pointer}
+.wbs.ok{border-color:#2f7d5b;background:#e8f4ee;color:#2f7d5b}.wbs.ng{border-color:var(--red);background:var(--redbg,#fde9ea);color:var(--red)}
+.wbbank{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;padding:10px;background:#fff;border-radius:12px}
+.wbc{min-height:44px;padding:6px 14px;border:2px solid var(--blue);border-radius:22px;background:var(--bluebg);color:var(--blue);font:inherit;font-weight:900;cursor:pointer}
+.wbc.sel{background:var(--blue);color:#fff}.wbc:disabled{opacity:.3;cursor:default}
+.wbres{font-weight:900;margin:8px 0}.wbnote{background:#fff;border-radius:10px;padding:8px 10px;margin-top:8px;font-size:.92rem}
+.fig img{display:block;max-width:100%;height:auto;margin:0 auto}
+.bulbw{margin:12px 0;padding:12px;border:2px dashed var(--gold,#b07a12);border-radius:16px;background:#fffaf0}
+.bulbh{font-weight:900;color:var(--gold,#b07a12);margin-bottom:6px}.bulbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.bulbs figure{margin:0;background:#fff;border-radius:12px;padding:6px}.bulbs figcaption{font-weight:900;font-size:.9rem}.bulbs svg{width:100%;height:auto;display:block}
+.bulbn{margin:8px 0;font-size:.95rem;line-height:1.7}
+
+/* ===== 天体用の追加 ===== */
+:root{color-scheme:light}
+header{background:radial-gradient(circle at 12% 30%,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 78% 22%,#ffe9a3 0 1.4px,transparent 2px),radial-gradient(circle at 60% 70%,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 91% 62%,#fff 0 1.2px,transparent 1.8px),#14213d}
+.units button[aria-selected=true]{color:#14213d}.units button[aria-selected=true] b{background:#14213d}
+.sim{margin:14px 0;padding:14px;border:2px solid #14213d;border-radius:16px;background:#eef3fb}
+.simh{font-weight:900;color:#14213d;margin-bottom:8px}.simh small{font-weight:500;color:var(--sub);font-size:.85rem;display:block;line-height:1.5}
+.simv{display:grid;gap:8px;grid-template-columns:1fr}.simv.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.simv svg{display:block;width:100%;height:auto;max-width:600px;margin:0 auto;background:#fff;border-radius:10px}.simv svg text{font-family:inherit}
+.simc{display:grid;gap:8px;margin:10px 0}.simc label{font-weight:700;font-size:15px}.simc input[type=range]{width:100%;height:32px;accent-color:#14213d;display:block}
+.simb{display:flex;flex-wrap:wrap;gap:6px}.simb button{border:2px solid #b9c4da;background:#fff;border-radius:999px;padding:4px 14px;font-weight:700;font-size:15px;min-height:42px}
+.simb button[aria-pressed=true]{background:#14213d;border-color:#14213d;color:#fff}
+.simi{background:#fff;border-radius:10px;padding:10px 12px;font-size:15.5px;line-height:1.75}.simi b{color:var(--red)}
+.simp{border:0!important;background:#ffb71b!important;color:#3d2600!important}
+.vo .sim .simh small{display:none}
+.fab .ohmfab{background:#14213d}.tri text{font-family:inherit}
+.quizonly{display:none}
+
+.demo{margin:8px 0 0;font-size:14px;line-height:1.7;color:#fff}.demo b{background:#ffb71b;color:#3d2600;border-radius:6px;padding:1px 9px;margin-right:8px}
+</style></head><body style="--wl:'💡 たとえると'">
+<header><div class="in"><h1>中学理科　天体</h1><p class="lead">江原予備校 GAMBA／地球と宇宙（中3） ｜ <a class="txtlink" href="print/tentai_kaito.pdf" target="_blank" rel="noopener">プリントの解答</a></p><nav class="units" id="units" aria-label="講の選択"></nav><p class="demo"><b>デモ版</b>第1〜4講をのせています。🔒5 月の動きと満ち欠け　🔒6 金星と惑星の見え方　🔒7 太陽系と宇宙の広がり は、江原予備校の生徒が利用できます。</p></div></header>
+<div class="wrap"><div class="modes" id="modes" role="tablist"></div><main id="view"></main></div>
+<div class="fab" id="fab"><button class="ohmfab" id="fabOhm">🌟 角度の公式</button><button class="main" id="fabSheet">赤シート ON</button></div>
+<div class="pop" id="pop"><div class="sheetbox" id="popBox"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="vo" id="vo" role="dialog" aria-label="音声解説"></div>
+<script>
+const IMG={};
+/* 天体の図の部品（Web版・印刷版で共通）。SVG文字列を返す */
+const Figs=(function(){
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+const D=Math.PI/180,n1=x=>Math.round(x*10)/10;
+const NAVY="#14213d",SUN="#ffb71b",RED="#d6273a",BLUE="#2d6cc0",GRN="#2f7d5b",INK="#24232b";
+const svg=(w,h,s,alt)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(alt)}">${s}</svg>`;
+const T=(x,y,t,o={})=>`<text x="${n1(x)}" y="${n1(y)}" text-anchor="${o.a||"middle"}" font-size="${o.s||18}" font-weight="${o.w||700}" style="fill:${o.c||INK}">${esc(t)}</text>`;
+const L=(x1,y1,x2,y2,c=INK,w=2,d="")=>`<line x1="${n1(x1)}" y1="${n1(y1)}" x2="${n1(x2)}" y2="${n1(y2)}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const Ci=(x,y,r,f,st="none",w=0,ex="")=>`<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(r)}" fill="${f}" stroke="${st}" stroke-width="${w}" ${ex}/>`;
+const P=(d,st,w=2,f="none",ex="")=>`<path d="${d}" stroke="${st}" stroke-width="${w}" fill="${f}" stroke-linejoin="round" stroke-linecap="round" ${ex}/>`;
+const poly=pts=>pts.map((p,i)=>(i?"L":"M")+n1(p[0])+" "+n1(p[1])).join("");
+/* 矢印（先端の三角つき） */
+function arr(x1,y1,x2,y2,c=INK,w=3){const a=Math.atan2(y2-y1,x2-x1),s=5+w*2.4,p=k=>[x2-s*Math.cos(a+k),y2-s*Math.sin(a+k)],q=p(.45),r=p(-.45);
+  return L(x1,y1,x2-s*.7*Math.cos(a),y2-s*.7*Math.sin(a),c,w)+`<path d="M${n1(x2)} ${n1(y2)}L${n1(q[0])} ${n1(q[1])}L${n1(r[0])} ${n1(r[1])}Z" fill="${c}"/>`}
+/* 円弧の矢印。角度は右=0・反時計回りが正 */
+function arcArr(cx,cy,r,a1,a2,c,w=3,ry){ry=ry||r;const pts=[];for(let k=0;k<=30;k++){const a=(a1+(a2-a1)*k/30)*D;pts.push([cx+r*Math.cos(a),cy-ry*Math.sin(a)])}
+  const e=pts[30],b=pts[27];return P(poly(pts),c,w)+arr(b[0],b[1],e[0],e[1],c,w)}
+/* 半分だけ光る球（光は右から＝0。dirは光のくる向き） */
+function ball(x,y,r,lit,dark,dir=0,st="#fff"){const a=dir*D,ux=Math.sin(a),uy=Math.cos(a);
+  return Ci(x,y,r,dark,st,1.5)+`<path d="M${n1(x-r*ux)} ${n1(y-r*uy)}A${r} ${r} 0 0 1 ${n1(x+r*ux)} ${n1(y+r*uy)}Z" fill="${lit}"/>`}
+/* 満ち欠けの見え方。th:0=新月 90=上弦 180=満月 270=下弦 */
+function phase(x,y,r,th,lit="#ffe9a3",dark="#3b4664"){th=((th%360)+360)%360;let m="";if(th>180){th=360-th;m=` transform="translate(${n1(2*x)} 0) scale(-1 1)"`}
+  const c=Math.cos(th*D);
+  return Ci(x,y,r,dark,"#8b96b5",1)+(th<1?"":`<path${m} d="M${n1(x)} ${n1(y-r)}A${n1(r)} ${n1(r)} 0 0 1 ${n1(x)} ${n1(y+r)}A${n1(Math.abs(r*c))} ${n1(r)} 0 0 ${c>0?0:1} ${n1(x)} ${n1(y-r)}Z" fill="${lit}"/>`)}
+const sunG=(x,y,r)=>Ci(x,y,r*1.35,"#ffd76a")+Ci(x,y,r,SUN)+T(x,y+6,"太陽",{s:Math.max(14,r*.55),w:900,c:"#5a3200"});
+const night=(w,h,seed=3)=>{let s=`<rect width="${w}" height="${h}" rx="10" fill="${NAVY}"/>`,a=seed;for(let i=0;i<26;i++){a=(a*137+71)%9973;const x=a%w;a=(a*137+71)%9973;s+=Ci(x,a%h,i%4?0.9:1.6,"#8fa3cc")}return s};
+const rays=(x,ys,len,left=true)=>ys.map(y=>arr(x,y,x+(left?-len:len),y,SUN,4)).join("");
+
+/* ---- 地平座標の計算 ---- H:時角(度) d:赤緯 lat:緯度 → 東・北・上 */
+const vec=(H,d,lat=35)=>{H*=D;d*=D;lat*=D;return [-Math.cos(d)*Math.sin(H),Math.cos(lat)*Math.sin(d)-Math.sin(lat)*Math.cos(d)*Math.cos(H),Math.sin(lat)*Math.sin(d)+Math.cos(lat)*Math.cos(d)*Math.cos(H)]};
+const alt=v=>Math.asin(v[2])/D,az=v=>(Math.atan2(v[0],v[1])/D+360)%360;
+const rise=(d,lat=35,a0=0)=>Math.acos((Math.sin(a0*D)-Math.sin(lat*D)*Math.sin(d*D))/(Math.cos(lat*D)*Math.cos(d*D)))/D;
+
+/* 天球（透明半球）。o={t:時刻,s:季節(夏/春秋/冬),all:3本とも,marks:1時間ごとの印,lab} */
+const DEC={"夏至":23.4,"春分・秋分":0,"冬至":-23.4},SC={"夏至":RED,"春分・秋分":GRN,"冬至":BLUE};
+function dome(o={}){
+  const W=520,H=350,cx=260,cy=248,R=205,A=152*D,E=20*D;
+  const pj=v=>{const rx=v[0]*Math.sin(A-Math.PI/2)+v[1]*Math.cos(A-Math.PI/2),aw=-(v[0]*Math.sin(A)+v[1]*Math.cos(A));return [cx+R*rx,cy-R*(v[2]*Math.cos(E)+aw*Math.sin(E))]};
+  const ring=[];for(let a=0;a<=360;a+=6)ring.push(pj([Math.sin(a*D),Math.cos(a*D),0]));
+  let s=P(poly(ring)+"Z","#8a8f9c",2,"#e4efdf")+P(`M${cx-R} ${cy}A${R} ${R} 0 0 1 ${cx+R} ${cy}`,"#8fb0d6",2.5,"rgba(140,190,240,.14)");
+  const q={北:[0,1,0],東:[1,0,0],南:[0,-1,0],西:[-1,0,0]};
+  s+=L(...pj(q.北),...pj(q.南),"#a7ab9f",1.5,"5 5")+L(...pj(q.東),...pj(q.西),"#a7ab9f",1.5,"5 5");
+  for(const k in q){const p=pj(q[k].map(x=>x*1.12));s+=T(p[0],p[1]+7,k,{s:22,w:900})}
+  const mer=[];for(let a=0;a<=180;a+=6)mer.push(pj([0,-Math.cos(a*D),Math.sin(a*D)]));s+=P(poly(mer),"#a9bdd6",1.5,"none",'stroke-dasharray="4 5"');
+  const z=pj([0,0,1]);s+=Ci(z[0],z[1],4,INK)+T(z[0]+10,z[1]-8,"天頂",{s:17,a:"start"});
+  const path=(k,w,op)=>{const d=DEC[k],h=rise(d),pt=[];for(let i=0;i<=40;i++)pt.push(pj(vec(-h+2*h*i/40,d)));return P(poly(pt),SC[k],w,"none",`opacity="${op}"`)};
+  const cur=o.s||"春分・秋分";
+  for(const k in DEC)if(o.all||k===cur)s+=path(k,k===cur?4.5:2.5,k===cur||o.all==="eq"?1:.45);
+  if(o.all==="eq"){const lb={"夏至":[14,-6],"春分・秋分":[10,4],"冬至":[-120,26]};for(const k in DEC){const p=pj(vec(-28,DEC[k]));s+=T(p[0]+lb[k][0],p[1]+lb[k][1],k,{s:17,a:"start",c:SC[k],w:900})}}
+  const O=pj([0,0,0]);s+=Ci(O[0],O[1],5,INK)+T(O[0]+10,O[1]+20,o.o||"観測者",{s:15,a:"start"});
+  if(o.marks)for(let t=8;t<=16;t++){const p=pj(vec((t-12)*15,DEC[cur]));s+=Ci(p[0],p[1],5,"#fff",SC[cur],3);if(t===8||t===12||t===16)s+=T(p[0]+(t===8?26:t===16?-28:20),p[1]-10,t+"時",{s:15})}
+  if(o.noon||o.t===12){const v=vec(0,DEC[cur]),p=pj(v),a=[];for(let i=0;i<=12;i++){const e=alt(v)*i/12*D;a.push(pj([0,-Math.cos(e)*.34,Math.sin(e)*.34]))}
+    s+=L(...O,...p,SC[cur],2)+P(poly(a),SC[cur],3);const m=pj([0,-Math.cos(alt(v)/2*D)*.42,Math.sin(alt(v)/2*D)*.42]);s+=T(m[0]-6,m[1]+4,"南中高度",{s:16,w:900,c:SC[cur],a:"end"})}
+  if(o.t!=null){const v=vec((o.t-12)*15,DEC[cur]);if(v[2]>=-.02){const p=pj(v);s+=Ci(p[0],p[1],15,"#ffd76a")+Ci(p[0],p[1],11,SUN,"#b56b00",1.5)}else s+=T(cx,30,"太陽は地平線の下（夜）",{s:18,w:900,c:"#6b6875"})}
+  return svg(W,H,s,"天球と太陽の通り道")}
+const DIR16=["北","北北東","北東","東北東","東","東南東","南東","南南東","南","南南西","南西","西南西","西","西北西","北西","北北西"];
+function sunAt(t,k){const v=vec((t-12)*15,DEC[k]);return {alt:alt(v),dir:DIR16[Math.round(az(v)/22.5)%16]}}
+
+/* 星の動き。d=北東南西 h=たった時間 */
+const ORI=[[5.92,7.41,1],[5.42,6.35],[5.53,-.3],[5.60,-1.2],[5.68,-1.94],[5.80,-9.67],[5.24,-8.2,1]],ORL=[[0,1],[1,2],[2,3],[3,4],[0,4],[4,5],[2,6]];
+const DIP=[[11.06,61.75],[11.03,56.38],[11.9,53.69],[12.26,57.03],[12.9,55.96],[13.4,54.93],[13.79,49.31]],DPL=[[0,1],[1,2],[2,3],[3,0],[3,4],[4,5],[5,6]];
+const CAS=[[.15,59.15],[.675,56.54],[.945,60.72],[1.43,60.24],[1.907,63.67]],CSL=[[0,1],[1,2],[2,3],[3,4]];
+function sky(d,h,o={}){
+  const W=520,H=360,hy=318,k=212,a0={北:0,東:90,南:180,西:270}[d]*D,f=[Math.sin(a0),Math.cos(a0),0],r=[Math.cos(a0),-Math.sin(a0),0];
+  const pj=v=>{const q=v[0]*f[0]+v[1]*f[1];const m=2*k/(1+q);return [W/2+m*(v[0]*r[0]+v[1]*r[1]),hy-m*v[2]]};
+  const lst0={北:4.6,東:-.4,南:3.6,西:7.6}[d];const id="c"+d.charCodeAt(0)+Math.round(h*100)+(o.id||"");
+  let s=night(W,H,7)+`<clipPath id="${id}"><rect x="0" y="0" width="${W}" height="${hy}"/></clipPath><g clip-path="url(#${id})">`;
+  const at=(st,t)=>pj(vec((lst0+t-st[0])*15,st[1]));
+  const set=(S,LN,c)=>{S.forEach(st=>{const p=[];for(let i=0;i<=24;i++)p.push(at(st,h*i/24));s+=P(poly(p),c,1.6,"none",'opacity=".6"')});
+    if(h>0)LN.forEach(([a,b])=>{const p=at(S[a],0),q=at(S[b],0);s+=L(...p,...q,"#7483a8",1.5,"3 4")});
+    LN.forEach(([a,b])=>{const p=at(S[a],h),q=at(S[b],h);s+=L(...p,...q,"#fff",1.8)});S.forEach(st=>{const p=at(st,h);s+=Ci(p[0],p[1],st[2]?6:4.5,"#fff3b8")})};
+  if(d==="北"){set(DIP,DPL,"#ffcf5a");set(CAS,CSL,"#8fd0ff");const p=pj([0,Math.cos(35*D),Math.sin(35*D)]);s+=Ci(p[0],p[1],6.5,"#fff")+T(p[0],p[1]+26,"北極星",{c:"#fff",s:18});
+    const q=at(DIP[4],h),c=at(CAS[2],h);if(!o.nolab){s+=T(Math.min(W-60,Math.max(60,q[0]+(q[0]>W/2?-52:52))),q[1]+20,"北斗七星",{c:"#ffcf5a",s:16});if(c[1]<hy-20)s+=T(Math.max(62,Math.min(W-62,c[0])),c[1]-24<18?c[1]+40:c[1]-24,"カシオペヤ座",{c:"#8fd0ff",s:16})}
+    s+=arcArr(p[0],p[1],48,30,150,"#ff8a95",4)}
+  else{set(ORI,ORL,"#ffcf5a");const q=at(ORI[3],h);if(!o.nolab&&q[1]<hy-30)s+=T(Math.max(60,Math.min(W-60,q[0])),q[1]-78<22?q[1]+92:q[1]-78,"オリオン座",{c:"#ffcf5a",s:16});
+    if(d==="東")s+=arr(60,250,150,150,"#ff8a95",5);if(d==="西")s+=arr(370,150,460,250,"#ff8a95",5);if(d==="南")s+=P("M120 74Q260 16 390 66","#ff8a95",5)+arr(380,61,400,71,"#ff8a95",5)}
+  s+="</g>"+`<rect x="0" y="${hy}" width="${W}" height="${H-hy}" fill="#2c4a38"/>`;
+  const lr={北:["西","東"],東:["北","南"],南:["東","西"],西:["南","北"]}[d];
+  s+=T(40,H-13,"← "+lr[0],{c:"#fff",s:19})+T(W-40,H-13,lr[1]+" →",{c:"#fff",s:19})+T(W/2,H-13,o.q?o.q:d+"の空",{c:"#ffe08a",s:21,w:900});
+  return svg(W,H,s,(o.q?"ある方位":d)+"の空の星の動き")}
+
+/* 地球を北極側から見た図。h=時刻 */
+function earthTime(h,o={}){
+  const W=520,H=380,cx=225,cy=195,R=92;let s=night(W,H,11)+rays(505,[75,155,235,315],70)+T(468,35,"太陽の光",{c:"#ffd76a",s:18});
+  s+=ball(cx,cy,R,"#7cc4f0","#24406e",0)+Ci(cx,cy,5,"#fff")+T(cx,cy+26,"北極",{c:"#ffffff",s:16})+arcArr(cx,cy,R*.62,20,75,"#ffcf5a",4)+arcArr(cx,cy,R*.62,200,255,"#ffcf5a",4);
+  const pt=[[0,"正午","昼"],[90,"夕方"],[180,"真夜中"],[270,"明け方"]];
+  pt.forEach(([a,t],i)=>{const x=cx+R*Math.cos(a*D),y=cy-R*Math.sin(a*D);const lab=o.q?"①②③④"[i]:t;s+=Ci(x,y,6,"#ff8a95","#fff",1.5);
+    if(h==null)s+=T(cx+(R+(i%2?26:42))*Math.cos(a*D),cy-(R+30)*Math.sin(a*D)+7,lab,{c:"#fff",s:o.q?26:20,w:900})});
+  if(h!=null){const a=(h-12)*15*D,x=cx+R*Math.cos(a),y=cy-R*Math.sin(a),u=[Math.cos(a),-Math.sin(a)],e=[-Math.sin(a),-Math.cos(a)];
+    s+=L(x,y,x+u[0]*30,y+u[1]*30,"#fff",6)+Ci(x+u[0]*36,y+u[1]*36,9,"#ffd9b8","#fff",1.5);
+    const bx=x+u[0]*14,by=y+u[1]*14;s+=arr(bx,by,bx+e[0]*58,by+e[1]*58,"#8fe3b4",4)+arr(bx,by,bx-e[0]*58,by-e[1]*58,"#ff9aa4",4);
+    s+=T(bx+e[0]*76,by+e[1]*76+7,"東",{c:"#8fe3b4",s:22,w:900})+T(bx-e[0]*76,by-e[1]*76+7,"西",{c:"#ff9aa4",s:22,w:900})+T(x+u[0]*66,y+u[1]*66+7,"南",{c:"#fff",s:22,w:900})}
+  return svg(W,H,s,"北極側から見た地球と時刻")}
+
+/* 地球の公転と黄道12星座。m=月 */
+const ZOD=[["うお",15],["おひつじ",45],["おうし",75],["ふたご",105],["かに",135],["しし",165],["おとめ",195],["てんびん",225],["さそり",255],["いて",285],["やぎ",315],["みずがめ",345]];
+const lamE=m=>30*m+84,near=l=>{l=((l%360)+360)%360;return ZOD.reduce((b,z)=>{const d=Math.abs(((z[1]-l+540)%360)-180);return d<b[1]?[z[0],d]:b},["",999])[0]};
+const midCon=m=>near(lamE(m)),sunCon=m=>near(lamE(m)+180);
+function orbit(m,o={}){
+  const W=520,H=460,cx=260,cy=230,R=112,Z=186;let s=night(W,H,5)+Ci(cx,cy,R,"none","#7f8fb5",2,'stroke-dasharray="6 5"')+sunG(cx,cy,24);
+  const a=lamE(m)*D,ex=cx+R*Math.cos(a),ey=cy-R*Math.sin(a),mc=midCon(m),sc=sunCon(m);
+  ZOD.forEach(([n,l])=>{const x=cx+Z*1.12*Math.cos(l*D),y=cy-Z*Math.sin(l*D),c=!o.q&&n===mc?"#ffe08a":!o.q&&n===sc?"#ff8a95":"#b9c6e6";if(!o.q&&(n===mc||n===sc))s+=`<rect x="${n1(x-52)}" y="${n1(y-17)}" width="104" height="34" rx="17" fill="none" stroke="${c}" stroke-width="2.5"/>`;s+=T(x,y+6,n+"座",{c,s:18,w:900})});
+  if(!o.q)s+=arr(ex+22*Math.cos(a),ey-22*Math.sin(a),cx+(Z-24)*Math.cos(a),cy-(Z-24)*Math.sin(a),"#ffe08a",3.5);
+  if(o.dir){const c=Math.cos(a),q=Math.sin(a),k=[[c,-q,"南"],[-q,-c,"東"],[q,c,"西"]];k.forEach(([x,y,n],i)=>{const cc=["#ffe08a","#8fe3b4","#ff9aa4"][i],l=i?50:0;if(l)s+=arr(ex+x*18,ey+y*18,ex+x*l,ey+y*l,cc,3.5);s+=T(ex+(i?x*66:x*40-y*16),ey+(i?y*66:y*40+x*16)+7,n,{c:cc,s:20,w:900})})}
+  s+=(o.dir?"":arcArr(cx,cy,R,lamE(m)+14,lamE(m)+44,"#8fe3b4",3.5))+ball(ex,ey,17,"#7cc4f0","#24406e",lamE(m)+180);
+  if(!o.dir)s+=T(ex+(Math.cos(a)>0.3?-34:Math.cos(a)<-.3?34:0),ey+(Math.abs(Math.cos(a))<=.3?(Math.sin(a)>0?34:-24):-14),"地球",{c:"#fff",s:16});
+  return svg(W,H,s,"地球の公転と星座")}
+
+/* 1か月ごと・2時間ごとのオリオン座 */
+function monthly(lab,cap){const W=520,H=300;let s=night(W,H,9)+`<rect x="0" y="258" width="${W}" height="42" fill="#2c4a38"/>`;
+  const S=[[-9,-20],[9,-19],[-5,-1],[0,0],[5,1],[-8,20],[9,19]],K=[[0,1],[0,2],[1,4],[2,3],[3,4],[2,5],[4,6]];const pp=[];
+  for(let i=0;i<=40;i++){const a=(180-180*i/40)*D;pp.push([260+218*Math.cos(a),258-186*Math.sin(a)])}s+=P(poly(pp),"#7483a8",1.8,"none",'stroke-dasharray="5 5"');
+  lab.forEach((t,i)=>{const h=-60+30*i,a=(90-h)*D,x=260+218*Math.cos(a),y=258-186*Math.sin(a),r=h*.75*D,q=p=>[x+p[0]*Math.cos(r)-p[1]*Math.sin(r),y+p[0]*Math.sin(r)+p[1]*Math.cos(r)];
+    K.forEach(([b,c])=>s+=L(...q(S[b]),...q(S[c]),"#fff",1.5));S.forEach(p=>{const c=q(p);s+=Ci(c[0],c[1],3.2,"#ffe08a")});const u=[Math.cos(a),-Math.sin(a)];s+=T(260+164*Math.cos(a),258-134*Math.sin(a)+6,t,{c:"#ffe08a",s:18,w:900})});
+  s+=arcArr(260,258,96,118,62,"#ff8a95",4,70)+T(260,226,cap||"30°ずつ西へ",{c:"#ff8a95",s:18,w:900})+T(40,286,"東",{c:"#fff",s:20,w:900})+T(260,286,"南",{c:"#fff",s:20,w:900})+T(480,286,"西",{c:"#fff",s:20,w:900});
+  return svg(W,H,s,"オリオン座の位置の変化")}
+
+/* 季節：地軸を傾けて公転する地球 */
+function seasons(o={}){
+  const W=520,H=360,cx=260,cy=180,A=190,B=112;let s=night(W,H,13)+`<ellipse cx="${cx}" cy="${cy}" rx="${A}" ry="${B}" fill="none" stroke="#7f8fb5" stroke-width="2" stroke-dasharray="6 5"/>`+sunG(cx,cy,27);
+  const E=[["夏至",180,"6月"],["秋分",270,"9月"],["冬至",0,"12月"],["春分",90,"3月"]];
+  [[200,228],[290,322],[20,48],[110,142]].forEach(([a,b])=>s+=arcArr(cx,cy,A,a+4,b,"#8fe3b4",3.5,B));
+  E.forEach(([n,a,m],i)=>{const x=cx+A*Math.cos(a*D),y=cy-B*Math.sin(a*D),r=25,t=23.4*D,dx=Math.sin(t),dy=Math.cos(t);
+    s+=ball(x,y,r,"#7cc4f0","#24406e",a===90?270:a===270?90:a+180)+L(x+dx*40,y-dy*40,x-dx*40,y+dy*40,"#ffcf5a",3)+Ci(x+dx*40,y-dy*40,3.5,"#ffcf5a");
+    const lx=x+(a===180?-8:a===0?0:62),ly=a===90?y+2:a===270?y+6:y+62;
+    s+=T(lx,ly,o.q?"①②③④"[i]:n,{c:"#fff",s:o.q?26:20,w:900});if(!o.q)s+=T(lx,ly+19,m,{c:"#b9c6e6",s:15})});
+  s+=T(cx+190,30,"地軸の北側は、いつも同じ向き",{c:"#ffcf5a",s:14,a:"middle"}).replace(`x="${cx+190}"`,`x="400"`);
+  return svg(W,H,s,"地軸をかたむけたまま公転する地球")}
+/* 季節シミュレーター：地球と光 */
+const decM=m=>23.4*Math.sin((m-3)*30*D);
+function tilt(m){
+  const W=520,H=330,cx=205,cy=168,R=108,d=decM(m),t=d*D;let s=night(W,H,17)+rays(508,[50,110,170,230,290],84)+ball(cx,cy,R,"#7cc4f0","#24406e",0);
+  const ax=[Math.sin(t),-Math.cos(t)],px=[Math.cos(t),Math.sin(t)];
+  s+=L(cx-ax[0]*136,cy-ax[1]*136,cx+ax[0]*136,cy+ax[1]*136,"#ffcf5a",3.5)+L(cx-px[0]*R,cy-px[1]*R,cx+px[0]*R,cy+px[1]*R,"#fff",1.5,"5 4");
+  const c=[cx+ax[0]*R*Math.sin(35*D),cy+ax[1]*R*Math.sin(35*D)],w=R*Math.cos(35*D),p=[c[0]-px[0]*w,c[1]-px[1]*w],q=[c[0]+px[0]*w,c[1]+px[1]*w],k=(cx-p[0])/(q[0]-p[0]),mm=[cx,p[1]+(q[1]-p[1])*k];
+  s+=L(...p,...mm,"#8b9bd0",6)+L(...mm,...q,"#ff6b7a",6)+Ci(q[0],q[1],7,"#fff",RED,3);
+  s+=T(cx+ax[0]*136+8,cy+ax[1]*136+4,"北極側",{c:"#ffcf5a",s:16,a:"start"})+T(Math.min(q[0]+12,345),q[1]-12,"日本",{c:"#fff",s:18,a:"start",w:900})+T(cx,H-8,"赤い線＝昼　青い線＝夜",{c:"#fff",s:15});
+  return svg(W,H,s,"太陽の光と地球のかたむき")}
+function noon(m,o={}){
+  const W=520,H=330,gx=300,gy=270,h=o.alt!=null?o.alt:55+decM(m),a=h*D;let s=`<rect width="${W}" height="${H}" rx="10" fill="#dcedfa"/><rect y="${gy}" width="${W}" height="${H-gy}" fill="#c9b98f"/>`;
+  const sx=gx-225*Math.cos(a),sy=gy-225*Math.sin(a),wv=30,off=wv/Math.sin(a);
+  s+=`<path d="M${n1(sx+wv*Math.sin(a))} ${n1(sy-wv*Math.cos(a))}L${n1(gx+off)} ${gy}L${n1(gx-off)} ${gy}L${n1(sx-wv*Math.sin(a))} ${n1(sy+wv*Math.cos(a))}Z" fill="#ffd76a" opacity=".75"/>`+L(gx-off,gy,gx+off,gy,RED,8)+L(sx,sy,gx,gy,"#b56b00",2,"6 4");
+  s+=Ci(sx,sy,24,SUN,"#b56b00",1.5)+L(gx-150,gy,gx,gy,INK,2);const ar=[];for(let i=0;i<=16;i++){const e=(180-h*i/16)*D;ar.push([gx+72*Math.cos(e),gy-72*Math.sin(e)])}s+=P(poly(ar),RED,3.5);
+  s+=T(gx-92*Math.cos(a/2)-4,gy-92*Math.sin(a/2)+8,o.lab||h.toFixed(1)+"°",{s:22,w:900,c:RED,a:"end"})+T(34,gy+38,"← 南",{s:19,a:"start"})+T(W-34,gy+38,"北 →",{s:19,a:"end"})+T(gx,gy+30,o.g||"光が当たる広さ",{s:16,c:RED,w:900});
+  return svg(W,H,s,"南中高度と光の当たり方")}
+
+/* 月 */
+const MOON=[[0,"新月"],[45,"三日月"],[90,"上弦の月"],[135,"十日あまりの月"],[180,"満月"],[225,"満月をすぎた月"],[270,"下弦の月"],[315,"明け方の細い月"]];
+const moonName=th=>{th=((th%360)+360)%360;const nm=[[8,"新月"],[70,"三日月のころ（細い月）"],[82,"半月に近い月"],[98,"上弦の月"],[172,"半月と満月のあいだ"],[188,"満月"],[262,"満月と半月のあいだ"],[278,"下弦の月"],[352,"明け方に見える細い月"],[361,"新月"]];return nm.find(x=>th<x[0])[1]};
+function moonOrbit(th,o={}){
+  const W=520,H=440,cx=215,cy=220,R=140;let s=night(W,H,19)+rays(508,[60,140,300,380],64)+T(466,222,"太陽の光",{c:"#ffd76a",s:17})+Ci(cx,cy,R,"none","#7f8fb5",2,'stroke-dasharray="6 5"');
+  s+=ball(cx,cy,36,"#7cc4f0","#24406e")+T(cx,cy+6,"地球",{c:"#ffffff",s:16,w:900})+arcArr(cx,cy,R,14,34,"#8fe3b4",3.5);
+  MOON.forEach(([a,n],i)=>{const x=cx+R*Math.cos(a*D),y=cy-R*Math.sin(a*D),big=i%2===0;if(th==null)s+=ball(x,y,17,"#ffe9a3","#4a5470",0);else s+=`<g opacity=".4">${ball(x,y,11,"#ffe9a3","#4a5470",0)}</g>`;
+    const qi=[0,2,4,6].indexOf(i);if(big&&!(th!=null&&Math.abs(th-a)<1&&false)){const lx=cx+(R+(a===0?0:a===180?0:0))*Math.cos(a*D),t=o.q?"①②③④"[qi]:n.replace("の月","");s+=T(a===0?lx+4:a===180?lx-6:lx,a===90?y-28:a===270?y+44:y+(o.q?48:44),t,{c:"#fff",s:o.q?26:18,w:900})}});
+  if(th!=null){const x=cx+R*Math.cos(th*D),y=cy-R*Math.sin(th*D);s+=L(cx+38*Math.cos(th*D),cy-38*Math.sin(th*D),x-24*Math.cos(th*D),y+24*Math.sin(th*D),"#ff8a95",2.5,"6 4")+ball(x,y,20,"#ffe9a3","#4a5470",0,"#ff8a95")}
+  return svg(W,H,s,"月の公転と太陽の光")}
+/* 地球から見た月（形）と、空での位置 */
+const wrap=x=>{x=((x+180)%360+360)%360-180;return x===-180?180:x};
+function moonSky(th,t){
+  const W=520,H=440;let s=night(W,H,23)+phase(260,112,76,th)+T(260,216,moonName(th),{c:"#ffe08a",s:22,w:900});
+  const hy=398;s+=`<rect y="${hy}" width="${W}" height="${H-hy}" fill="#2c4a38"/>`+T(44,hy+30,"東",{c:"#fff",s:21,w:900})+T(260,hy+30,"南",{c:"#fff",s:21,w:900})+T(476,hy+30,"西",{c:"#fff",s:21,w:900});
+  const pp=[];for(let i=0;i<=40;i++){const a=(180-180*i/40)*D;pp.push([260+205*Math.cos(a),hy-6-128*Math.sin(a)])}s+=P(poly(pp),"#7483a8",1.8,"none",'stroke-dasharray="5 5"');
+  let h=wrap((t-12)*15-th);if(h>179)h=180;if(Math.abs(h)<=91){const a=(90-h)*D;s+=phase(260+205*Math.cos(a),hy-6-128*Math.sin(a),19,th)}else s+=T(260,360,"この時刻は見えません",{c:"#ff8a95",s:20,w:900});
+  return svg(W,H,s,"地球から見た月の形と位置")}
+function moonWhere(th,t){const h=wrap((t-12)*15-th);if(th<8||th>352)return "太陽と同じ方向にあるので、見えません";if(Math.abs(h)>91)return "地平線の下にあって、見えません";return h<-75?"東の空":h<-20?"南東の空":h<=20?"南の空":h<=75?"南西の空":"西の空"}
+function phases(o={}){const W=520,H=150;let s=night(W,H,29);[[0,"新月"],[45,"三日月"],[90,"上弦の月"],[180,"満月"],[270,"下弦の月"],[360,"新月"]].forEach(([a,n],i)=>{const x=48+i*85;s+=phase(x,62,31,a)+T(x,124,o.q?"①②③④⑤⑥"[i]:n,{c:"#fff",s:o.q?22:16,w:900})});return svg(W,H,s,"月の満ち欠け")}
+function eclipse(k){const W=520,H=190,y=88;let s=night(W,H,31)+sunG(70,y,40);
+  const shadow=(x,r,l)=>`<path d="M${x} ${y-r}L${x+l} ${y-r*.35}V${y+r*.35}L${x} ${y+r}Z" fill="#000" opacity=".6"/>`;
+  if(k==="日食")s+=shadow(265,14,110)+ball(265,y,14,"#ffe9a3","#4a5470",180)+T(265,y+42,"月（新月）",{c:"#fff",s:18,w:900})+ball(405,y,38,"#7cc4f0","#24406e",180)+Ci(368,y,5,"#111")+T(405,y+66,"地球",{c:"#fff",s:18,w:900});
+  else s+=shadow(265,38,240)+ball(265,y,38,"#7cc4f0","#24406e",180)+T(265,y+66,"地球",{c:"#fff",s:18,w:900})+Ci(425,y,14,"#a5532f","#d98a5f",1.5)+T(425,y+42,"月（満月）",{c:"#fff",s:18,w:900});
+  s+=T(70,178,"光 →",{c:"#ffd76a",s:16});return svg(W,H,s,k+"のときの並び")}
+
+/* 金星。a:太陽中心の角度（90=太陽の向こう側、270=地球と太陽の間） */
+const rV=.723;
+function venusCalc(a){const x=rV*Math.cos(a*D),y=rV*Math.sin(a*D),dx=x,dy=y+1,dist=Math.hypot(dx,dy);const el=Math.atan2(-dx,dy)/D; /* +:左(夕方) */
+  const ci=(x*dx+y*dy)/(rV*dist);/* 金星から見た太陽と地球のなす角の余弦 */const i=Math.acos(Math.max(-1,Math.min(1,ci)))/D;return {x,y,dist,el,i,k:(1+Math.cos(i*D))/2}}
+function venusOrbit(a,o={}){
+  const W=520,H=470,cx=260,cy=208,S=190,pos=b=>[cx+S*rV*Math.cos(b*D),cy-S*rV*Math.sin(b*D)];
+  let s=night(W,H,37)+Ci(cx,cy,S*rV,"none","#e8c56d",2,'stroke-dasharray="6 5"')+arcArr(cx,cy,S,235,305,"#7f8fb5",2)+sunG(cx,cy,24);
+  s+=ball(cx,cy+S,22,"#7cc4f0","#24406e",90)+T(cx,cy+S+44,"地球",{c:"#fff",s:18,w:900})+arcArr(cx,cy+S,33,25,155,"#8fe3b4",3)+T(cx-88,cy+S+16,"夕方の側",{c:"#ffb2a0",s:16})+T(cx+88,cy+S+16,"明け方の側",{c:"#a9d3ff",s:16})+arcArr(cx,cy,S*rV,52,78,"#e8c56d",3.5);
+  if(o.q||a==null){const Q=o.q||[["A",120],["B",205],["C",243],["D",297],["E",335]];Q.forEach(([n,b])=>{const p=pos(b);s+=ball(p[0],p[1],13,"#ffe9a3","#4a5470",b+180);const u=[Math.cos(b*D),-Math.sin(b*D)];s+=T(cx+(S*rV+30)*u[0],cy+(S*rV+30)*u[1]+8,n,{c:"#fff",s:24,w:900})})}
+  else{const p=pos(a),v=venusCalc(a);s+=L(cx,cy+S-24,p[0],p[1],"#ff8a95",2.5,"6 4")+ball(p[0],p[1],15,"#ffe9a3","#4a5470",a+180,"#ff8a95");const u=[Math.cos(a*D),-Math.sin(a*D)];s+=T(cx+(S*rV+38)*u[0],cy+(S*rV+30)*u[1]+6,"金星",{c:"#ffe08a",s:18,w:900})}
+  return svg(W,H,s,"太陽・金星・地球の位置")}
+const vTh=v=>(v.el>=0?180-v.i:180+v.i);
+function venusView(a){const W=520,H=470,v=venusCalc(a);let s=night(W,H,41)+T(260,40,"地球から見た金星",{c:"#fff",s:20,w:900});const r=30/v.dist*1.35;
+  s+=phase(260,225,r,vTh(v))+T(260,430,Math.abs(v.el)<8?"太陽と同じ方向で見えない":v.el>0?"夕方・西の空（よいの明星）":"明け方・東の空（明けの明星）",{c:"#ffe08a",s:22,w:900});return svg(W,H,s,"金星の見え方")}
+function venusShapes(L0){const W=520,H=170;let s=night(W,H,43);L0.forEach(([n,a],i)=>{const v=venusCalc(a),x=52+i*(416/(L0.length-1));s+=phase(x,70,17/v.dist*.95,vTh(v))+T(x,154,n,{c:"#fff",s:20,w:900})});return svg(W,H,s,"金星の形と大きさ")}
+
+/* 太陽・惑星・銀河 */
+/* 太陽と銀河は img/ の絵に、名前と矢印を重ねる（絵は先生が用意） */
+const pic=(k,w,h)=>`<image href="${IMG[k]}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none"/>`;
+const TH=(x,y,t,o={})=>T(x,y,t,{c:"#fff",w:900,...o}).replace("<text ",'<text stroke="#060a24" stroke-width="5" stroke-linejoin="round" paint-order="stroke" ');
+const LH=(x1,y1,x2,y2,c="#fff",w=2)=>L(x1,y1,x2,y2,"#060a24",w+3)+L(x1,y1,x2,y2,c,w);
+function sunFig(o={}){const W=520,H=322,lb=(x,y,x2,y2,t,nd)=>LH(x,y,x2,y2)+(nd?"":Ci(x,y,4,"#fff","#060a24",1.5))+TH(x2+5,y2+8,t,{s:22,a:"start"});
+  return svg(W,H,pic("sun",W,H)+lb(326,48,366,48,o.q?"②":"プロミネンス")+lb(322,139,366,139,o.q?"③":"コロナ")+lb(232,176,366,224,o.q?"①":"黒点",1),"太陽のようす。黒点、プロミネンス、コロナ")}
+const PL=[["水星",.38,.39,.24,5.43,"#b8a99a","太陽にいちばん近い惑星。大気がほとんどなく、昼と夜の温度差がとても大きいです。"],["金星",.95,.72,.62,5.24,"#f0d79a","二酸化炭素の厚い大気におおわれ、表面は約460℃もあります。"],["地球",1,1,1,5.51,"#5fb0e8","液体の水と、酸素をふくむ大気があり、生命がいます。"],["火星",.53,1.52,1.88,3.93,"#d9714a","赤い岩石や砂におおわれています。うすい二酸化炭素の大気があります。"],["木星",11.2,5.2,11.9,1.33,"#d9b48a","太陽系でいちばん大きい惑星。しま模様とうず（大赤斑）が見えます。"],["土星",9.4,9.55,29.5,.69,"#e8cf96","氷や岩石のつぶでできた、大きな環（リング）があります。密度は水より小さいです。"],["天王星",4,19.2,84,1.27,"#a9e0e4","自転の軸が大きく傾き、横だおしのまま公転しています。"],["海王星",3.9,30.1,165,1.64,"#5b86e5","太陽からいちばん遠い惑星。青く見えます。"]];
+function planetsFig(sel){const W=520,H=230;let s=night(W,H,53)+`<path d="M0 20Q34 115 0 210Z" fill="${SUN}"/>`+T(14,122,"太",{s:14,c:"#5a3200"});let x=36;PL.forEach((p,i)=>{const r=p[1]*4.35;x+=r+(i<4?13:4);if(i===5)s+=`<ellipse cx="${n1(x)}" cy="112" rx="${n1(r*1.55)}" ry="13" fill="none" stroke="#e8cf96" stroke-width="5" opacity=".7"/>`;s+=Ci(x,112,r,p[5],i===sel?"#ff8a95":"none",4);s+=T(i<4?x:x,i<4?(i%2?148:80):196,p[0],{c:i===sel?"#ff8a95":"#fff",s:i<4?14:15,w:900});x+=r+(i<4?13:i===4?26:i===5?24:12)});return svg(W,H,s,"惑星の大きさくらべ")}
+function planetCmp(i){const W=520,H=260,p=PL[i],q=100/Math.max(p[1],1);let s=night(W,H,59);const r=p[1]*q,e=q;if(i===5)s+=`<ellipse cx="180" cy="120" rx="150" ry="24" fill="none" stroke="#e8cf96" stroke-width="13" opacity=".7"/>`;s+=Ci(180,120,r,p[5])+T(180,248,p[0],{c:"#ffe08a",s:20,w:900});if(i!==2)s+=Ci(410,120,e,"#5fb0e8")+T(410,248,"地球",{c:"#fff",s:20,w:900});return svg(W,H,s,p[0]+"と地球の大きさ")}
+function galaxyTop(){const W=400,H=400;return svg(W,H,pic("gtop",W,H)+Ci(204,292,7,RED,"#fff",2)+TH(216,300,"太陽系",{s:22,a:"start"}),"銀河系を上から見た図。太陽系は中心からはなれた所にある")}
+function galaxySide(o={}){const W=520,H=190,Y="#ffe08a",ar=(x1,x2,y)=>arr((x1+x2)/2,y,x1,y,Y,2.5)+arr((x1+x2)/2,y,x2,y,Y,2.5);
+  return svg(W,H,pic("gside",W,H)+Ci(396,70,7,RED,"#fff",2)+TH(396,50,"太陽系",{s:20})+ar(260,396,120)+TH(332,111,o.q?"約（　）光年":"約3万光年",{s:18,c:Y})+ar(12,508,150)+TH(260,176,o.q?"直径 約（　）光年":"直径 約10万光年",{s:20,c:Y}),"銀河系を横から見た図。直径は約10万光年、太陽系は中心から約3万光年")}
+/* 透明半球の紙テープ */
+function tape(o){const W=520,H=130,n=o.hrs.length,x0=130,w=62;let s=`<rect x="14" y="44" width="492" height="34" rx="4" fill="#fff6dc" stroke="#b07a12" stroke-width="2"/>`;s+=Ci(36,61,6,RED)+T(36,34,o.first||"日の出",{s:16,c:RED,w:900});
+  o.hrs.forEach((h,i)=>{const x=x0+i*w;s+=Ci(x,61,5,INK)+T(x,34,h+"時",{s:16})});const br=(a,b,t,c)=>L(a,92,b,92,c,2)+L(a,86,a,98,c,2)+L(b,86,b,98,c,2)+T((a+b)/2,118,t,{s:17,c,w:900});s+=br(36,x0,o.a,RED)+br(x0,x0+w,o.b,BLUE);return svg(W,H,s,"透明半球の印を写しとった紙テープ")}
+/* 釣りざおの覚え方（先生のテキストより） */
+function fishing(){
+  const W=520,H=270,t=23.4*D,sy=190;let s=night(W,H,67)+sunG(260,sy,28);
+  [[105,"夏","釣れた！","#ffe08a"],[405,"冬","釣れない","#a9d3ff"]].forEach(([x,n,m,c],i)=>{const y=172,dx=Math.sin(t),dy=Math.cos(t);
+    s+=ball(x,y,38,"#7cc4f0","#24406e",i?180:0)+L(x-dx*56,y+dy*56,x+dx*56,y-dy*56,"#ffcf5a",4);
+    const tx=x+dx*140,ty=y-dy*140;s+=P(`M${n1(x+dx*50)} ${n1(y-dy*50)}Q${n1(x+dx*110)} ${n1(y-dy*120)} ${n1(tx+18)} ${n1(ty+4)}`,"#e0a868",4);
+    const ex=i?tx+22:236,ey=i?ty+90:sy-22;s+=P(`M${n1(tx+18)} ${n1(ty+4)}Q${n1(i?ex+4:ex-14)} ${n1((ty+ey)/2)} ${n1(ex)} ${n1(ey)}`,"#fff",1.8)+Ci(ex,ey,4,RED,"#fff",1.2);
+    s+=T(x-62,y-62,n,{c,s:26,w:900})+T(x,H-12,m,{c,s:18,w:900})});
+  return svg(W,H,s,"地軸を釣りざおに見立てて季節を見分ける図")}
+/* 見える部分の作図 */
+function look(k){
+  const W=520,H=290,ex=95,ey=242,th=60*D,d=182,mx=ex+d*Math.cos(th),my=ey-d*Math.sin(th),r=42;let s=night(W,H,71);
+  const u=[Math.cos(th),-Math.sin(th)],p=[-u[1],u[0]];
+  s+=ball(ex,ey,28,"#7cc4f0","#24406e",0)+T(ex-38,ey+6,"地球",{c:"#fff",s:16,a:"end"})+ball(mx,my,r,"#ffe9a3","#4a5470",0)+T(mx-74,my+2,k,{c:"#ffe08a",s:20,w:900});
+  s+=`<path d="M${n1(mx+p[0]*r)} ${n1(my+p[1]*r)}A${r} ${r} 0 0 0 ${n1(mx-p[0]*r)} ${n1(my-p[1]*r)}Z" fill="#14213d" opacity=".72"/>`;
+  s+=L(ex,ey,mx,my,"#ff8a95",3)+L(mx-p[0]*66,my-p[1]*66,mx+p[0]*66,my+p[1]*66,"#8fe3b4",3)+T(ex+30,ey-88,"①",{c:"#ff8a95",s:22,w:900})+T(mx+p[0]*80,my+p[1]*80+8,"②",{c:"#8fe3b4",s:22,w:900});
+  s+=rays(330,[40,95,150],52)+T(304,180,"太陽の光",{c:"#ffd76a",s:15})+`<rect x="352" y="22" width="154" height="246" rx="12" fill="#22345c"/>`+T(429,56,"③ 見える形",{c:"#fff",s:18,w:900})+phase(429,142,50,60)+T(429,228,"右側が細く",{c:"#ffe08a",s:16})+T(429,250,"光って見える",{c:"#ffe08a",s:16});
+  return svg(W,H,s,k+"の見える形のかき方")}
+/* 公式の図（かくす三角図） */
+function tri(hide,TT){const L0=TT.L,t=(ch,x,y,c)=>`<text class="${c}${hide===ch?" hid":""}" data-l="${ch}" x="${x}" y="${y}" style="font-size:26px">${hide===ch?"？":ch}</text>`;
+  return `<svg class="tri" viewBox="0 0 200 200" role="img" aria-label="${TT.name}"><circle cx="100" cy="100" r="92"/><line x1="12" y1="104" x2="188" y2="104"/><line x1="100" y1="104" x2="100" y2="192"/>${t(L0[0],100,78,"Vc")}${t(L0[1],58,150,"Ac")}${t(L0[2],142,150,"Oc")}</svg>`}
+return {esc,tri,fishing,look,near,lamE,dome,sunAt,sky,earthTime,orbit,midCon,sunCon,monthly,seasons,tilt,noon,decM,rise,moonOrbit,moonSky,moonWhere,moonName,phases,eclipse,venusOrbit,venusView,venusCalc,venusShapes,sunFig,planetsFig,planetCmp,PL,galaxyTop,galaxySide,tape,DEC};
+})();
+
+
+const COURSE={prefix:"jtentai:",title:"中学理科 天体",vp:"t",ohm:true,fab:"🌟 角度の公式",secTri:false,wideLabel:"たとえると",
+ tri:{L:["角度","15°","時間"],F:{"角度":"角度 ＝ 15° × 時間","15°":"15° ＝ 角度 ÷ 時間","時間":"時間 ＝ 角度 ÷ 15°"},name:"角度・時間の図"},
+ pop:{title:"天体の角度の公式",use:"1日の動き（日周運動）は、1時間に15°です。上の「角度」は「÷」の相手、下の2つは「×」でつながっています。",more:"1年の動き（年周運動）は、角度 ＝ 30° × 月の数。<br>南中高度は、春分・秋分＝90°−緯度、夏至は＋23.4°、冬至は−23.4°。"},
+ ext:u=>[[`print/tentai_u${u.no}.pdf`,"🖨 プリント(PDF)",1]],pdf:u=>`print/tentai_u${u.no}.pdf`};
+
+const stripF=s=>s.replace(/‹.*?›/g,"").replace(/\{([^:{}]+):[^{}]+\}/g,"$1").replace(/\*\*/g,"");
+function sayText(x){
+  x=x.replace(/‹.*?›/g,"").replace(/\[\[(.+?)\]\]/g,(m,a)=>a.split("=")[0]).replace(/\(\((.+?)\)\)/g,(m,a)=>a.split("=")[0])
+     .replace(/\{([^:{}]+):([^{}]+)\}/g,(m,a,b)=>b.replace(/\s/g,"")).replace(/\*\*/g,"").replace(/<[^>]+>/g,"");
+  x=x.replace(/A〜E/g,"エーからイー").replace(/(\d)\s*〜\s*(\d)/g,"$1から$2").replace(/[〜]/g,"から").replace(/°/g,"度").replace(/℃/g,"度").replace(/km/g,"キロメートル").replace(/→/g,"、").replace(/＝/g,"は、").replace(/×/g,"かける").replace(/÷/g,"わる").replace(/[＋+]/g,"たす").replace(/[−]/g,"ひく").replace(/[①②③④]/g,c=>"①②③④".indexOf(c)+1+"番").replace(/[／・]/g,"、").replace(/[「」『』（）()【】]/g," ");
+  for(const [a,b] of READ)x=x.split(a).join(b);
+  return x.replace(/\s+/g," ").trim();
+}
+const READ=[["日周運動","にっしゅううんどう"],["年周運動","ねんしゅううんどう"],["1回転","いっかいてん"],["ななめ上","ななめうえ"],["右上がり","みぎあがり"],["右上","みぎうえ"],["金星","きんせい"],["内惑星","ないわくせい"],["外惑星","がいわくせい"],["月の出","つきので"],["29.5日","にじゅうきゅうてんごにち"],["ふり返って","ふりかえって"],["1等星","いっとうせい"],["6等星","ろくとうせい"],["めい王星","めいおうせい"],["7周半","ななしゅうはん"],["日本","にほん"],["光は1秒間","ひかりは1秒間"],["水、金、地、火、木、土、天、海",""],["北極星は、こぐま座の星","北極星は、こぐま座のほし"],["裏側","うらがわ"]];
+function sentences(s){
+  const out=[];
+  const push=(txt,label)=>{(txt.match(/[^。！？]+[。！？]?/g)||[]).forEach((x,i)=>{if(/[^」』）\s]/.test(x)&&x.trim())out.push({t:x.trim(),label:i===0?label:""});})};
+  s.p.forEach(p=>push(p,""));
+  if(s.wide)push(s.wide,COURSE.wideLabel);
+  if(s.point)push(s.point,"つながりポイント");
+  if(s.exam)push(s.exam,"テストに出る");
+  return out;
+}
+
+const TERMS={
+ "天球":{r:"てんきゅう",c:"語句",d:"空を、自分を中心とした大きな球の面だと考えたもの。太陽や星は、この球の面にはりついて動いているように見える。",rel:["天頂","日周運動"]},
+ "天頂":{r:"てんちょう",c:"語句",d:"観測者の真上にあたる、天球の点。",rel:["天球"]},
+ "南中":{r:"なんちゅう",c:"語句",d:"太陽や星が、真南にくること。このとき高度がいちばん高くなる。",tip:"太陽が南中するのは正午ごろ。",rel:["南中高度"]},
+ "南中高度":{r:"なんちゅうこうど",c:"語句",d:"天体が真南にきたときの高さを、地平線からの角度で表したもの。",tip:"観測者（円の中心）を頂点にした角度です。",rel:["南中"]},
+ "自転":{r:"じてん",c:"語句",d:"地球が、地軸を中心に1日に1回転すること。向きは西から東。",tip:"1日の動きは「自転」、1年の動きは「公転」。",rel:["地軸","公転","日周運動"]},
+ "地軸":{r:"ちじく",c:"語句",d:"地球の北極と南極を結ぶ線。地球はこの線を中心に回転している。",rel:["自転"]},
+ "日周運動":{r:"にっしゅううんどう",c:"語句",d:"太陽や星が、1日に1回、地球のまわりを回るように見える動き。地球の自転によって起こる、見かけの動き。",tip:"1時間に15°動いて見える。",rel:["自転","年周運動"]},
+ "透明半球":{r:"とうめいはんきゅう",c:"器具",d:"天球に見立てて、太陽の動きを記録する、とう明な半分の球。ペン先の影が円の中心にくるところに印をつける。",rel:["天球"]},
+ "北極星":{r:"ほっきょくせい",c:"語句",d:"地軸を北にのばした先の近くにある星。ほとんど動かないように見える。",tip:"北の空の星は、この星を中心に反時計回り。",rel:["地軸"]},
+ "15°":{r:"じゅうごど",c:"語句",d:"太陽や星が、日周運動で1時間に動いて見える角度。360°÷24時間で求める。",rel:["日周運動"]},
+ "反時計回り":{r:"はんとけいまわり",c:"語句",d:"時計の針と反対の向きの回り方。北の空の星は、この向きに回って見える。",rel:["北極星"]},
+ "公転":{r:"こうてん",c:"語句",d:"地球が、太陽のまわりを1年に1回まわること。",tip:"1日の動きは「自転」、1年の動きは「公転」。",rel:["自転","年周運動"]},
+ "年周運動":{r:"ねんしゅううんどう",c:"語句",d:"同じ時刻に見える星座の位置が、1年で1まわりするように見える動き。地球の公転によって起こる。",tip:"1か月に約30°、東から西へ。",rel:["公転","日周運動"]},
+ "30°":{r:"さんじゅうど",c:"語句",d:"同じ時刻に見る星が、年周運動で1か月に動いて見える角度。360°÷12か月で求める。",rel:["年周運動"]},
+ "黄道":{r:"こうどう",c:"語句",d:"天球上での、太陽の通り道。太陽は1年かけて、星座の間を西から東へ動いていくように見える。",rel:["公転"]},
+ "公転面":{r:"こうてんめん",c:"語句",d:"地球が公転している通り道をふくむ、平らな面。",rel:["公転","23.4°"]},
+ "23.4°":{r:"にじゅうさんてんよんど",c:"語句",d:"公転面に垂直な方向に対する、地軸の傾きの角度。",tip:"この傾きがあるから、季節が変わる。",rel:["地軸","公転面"]},
+ "夏至":{r:"げし",c:"語句",d:"1年でいちばん南中高度が高く、昼が長い日。6月21日ごろ。",tip:"日の出・日の入りは、真東・真西より北寄り。",rel:["冬至"]},
+ "冬至":{r:"とうじ",c:"語句",d:"1年でいちばん南中高度が低く、昼が短い日。12月22日ごろ。",tip:"日の出・日の入りは、真東・真西より南寄り。",rel:["夏至"]},
+ "春分・秋分":{r:"しゅんぶん・しゅうぶん",c:"語句",d:"太陽が真東からのぼり、真西にしずむ日。昼と夜の長さが、ほぼ同じになる。3月21日ごろと9月23日ごろ。",rel:["夏至","冬至"]},
+ "衛星":{r:"えいせい",c:"語句",d:"惑星のまわりを公転している天体。月は地球のただ1つの天然のもの。",rel:["惑星"]},
+ "新月":{r:"しんげつ",c:"語句",d:"月が太陽と同じ方向にあって、見えないとき。",tip:"日食が起こるのは、このとき。",rel:["満月"]},
+ "上弦の月":{r:"じょうげんのつき",c:"語句",d:"右半分が光って見える半月。夕方に南の空、真夜中に西の空に見える。",rel:["下弦の月"]},
+ "満月":{r:"まんげつ",c:"語句",d:"月が太陽と反対の方向にあって、丸く見えるとき。真夜中に南中する。",tip:"月食が起こるのは、このとき。",rel:["新月"]},
+ "下弦の月":{r:"かげんのつき",c:"語句",d:"左半分が光って見える半月。真夜中に東の空、明け方に南の空に見える。",rel:["上弦の月"]},
+ "日食":{r:"にっしょく",c:"語句",d:"太陽が月にかくされる現象。太陽・月・地球の順に一直線に並ぶときに起こる。",tip:"新月のときに起こる。",rel:["月食","新月"]},
+ "月食":{r:"げっしょく",c:"語句",d:"月が地球の影に入る現象。太陽・地球・月の順に一直線に並ぶときに起こる。",tip:"満月のときに起こる。",rel:["日食","満月"]},
+ "内惑星":{r:"ないわくせい",c:"語句",d:"地球より内側を公転している惑星。水星と金星。真夜中には見えない。",rel:["外惑星"]},
+ "外惑星":{r:"がいわくせい",c:"語句",d:"地球より外側を公転している惑星。火星・木星・土星など。真夜中に見えることもある。",rel:["内惑星"]},
+ "よいの明星":{r:"よいのみょうじょう",c:"語句",d:"夕方、西の空に見える金星のこと。",tip:"「宵（よい）」は、日がくれたころ。",rel:["明けの明星"]},
+ "明けの明星":{r:"あけのみょうじょう",c:"語句",d:"明け方、東の空に見える金星のこと。",rel:["よいの明星"]},
+ "クレーター":{r:"くれーたー",c:"語句",d:"月の表面にある、丸いくぼみ。いん石がぶつかってできたと考えられている。",tip:"月には水も大気もないので、輪郭がはっきり見える。"},
+ "恒星":{r:"こうせい",c:"語句",d:"太陽や星座の星のように、自分で光を出している天体。",rel:["惑星"]},
+ "黒点":{r:"こくてん",c:"語句",d:"太陽の表面にある黒い部分。まわりより温度が低い（約4000℃）ので、黒く見える。",tip:"位置が動いていく → 太陽が自転している証拠。",rel:["コロナ","プロミネンス"]},
+ "コロナ":{r:"ころな",c:"語句",d:"太陽をとりまく、高温のうすいガスの層。100万℃以上ある。",rel:["プロミネンス"]},
+ "プロミネンス":{r:"ぷろみねんす",c:"語句",d:"太陽の表面からふき出す、炎のような濃いガスの動き。紅炎ともいう。",rel:["コロナ"]},
+ "惑星":{r:"わくせい",c:"語句",d:"太陽などの恒星のまわりを公転する、大きな天体。太陽系には8つある。自分では光らず、太陽の光を反射している。",rel:["恒星","衛星"]},
+ "太陽系":{r:"たいようけい",c:"語句",d:"太陽と、そのまわりを公転している天体の集まり。",rel:["惑星","銀河系"]},
+ "地球型惑星":{r:"ちきゅうがたわくせい",c:"語句",d:"水星・金星・地球・火星。小さいが、おもに岩石でできていて密度が大きい。",rel:["木星型惑星"]},
+ "木星型惑星":{r:"もくせいがたわくせい",c:"語句",d:"木星・土星・天王星・海王星。大きいが、おもに軽い物質でできていて密度が小さい。",rel:["地球型惑星"]},
+ "小惑星":{r:"しょうわくせい",c:"語句",d:"おもに火星と木星の間を公転している、小さな天体。",rel:["惑星"]},
+ "すい星":{r:"すいせい",c:"語句",d:"氷やちりでできた天体。太陽に近づくと、長い尾をつくることがある。"},
+ "銀河系":{r:"ぎんがけい",c:"語句",d:"太陽系をふくむ、1000億個以上の恒星の大集団。うずをまいた円盤の形をしている。",rel:["銀河","太陽系"]},
+ "銀河":{r:"ぎんが",c:"語句",d:"銀河系の外にもたくさんある、恒星の大集団。",rel:["銀河系"]},
+ "光年":{r:"こうねん",c:"単位",d:"光が1年間に進む距離を1とする、距離の単位。約9兆5000億km。",tip:"「年」がつくけれど、時間ではなく距離です。"},
+ "等級":{r:"とうきゅう",c:"単位",d:"星の明るさの表し方。数字が小さいほど明るい。",tip:"1等星は、6等星の約100倍の明るさ。"}
+};
+const UNITS=[];
+UNITS.push({no:1,title:"太陽の1日の動き",short:"太陽の1日",page:"1日の動き",era:"天球・南中・地球の自転",
+ catch:"朝、東からのぼった太陽は、南の空を通って西にしずみます。でも、本当に動いているのは地球のほうです。そのしくみを見ていきましょう。",
+ flowSteps:["空を球と考える","東→南→西","南中と南中高度","動くのは地球（自転）","1時間に15°"],
+ secs:[
+ {h:"① 天球 ― 空を大きな球だと考える",sim:"sun",
+  p:["‹t=7;s=1›太陽や星は、とても遠くにあります。そこで、空を大きな球の面だと考えて、そこに太陽や星がはりついていると考えます。この球を[[{天球:てんきゅう}]]といいます。",
+     "観測者の真上の点を[[{天頂:てんちょう}]]といいます。",
+     "‹t=9›太陽は、東の空からのぼり、‹t=12›南の空を通って、‹t=17›西の空にしずみます。",
+     "‹t=12›太陽が真南にくることを[[{南中:なんちゅう}]]といい、そのときの高さを角度で表したものを[[{南中高度:なんちゅうこうど}]]といいます。"],
+  wide:"プラネタリウムを思いうかべてください。丸い天井に星がうつっていますね。その丸い天井が「天球」です。",
+  pfig:F=>[{cap:"太陽が南中したとき（春分・秋分）",svg:F.dome({t:12})}],
+  point:"太陽の通り道は、東 → 南 → 西。いちばん高くなるのが、真南にきたとき（南中）です。",
+  exam:"南中高度は「観測者を頂点とする角度」。図では、円の中心から、真南と太陽を結ぶ角をさがします。"},
+ {h:"② 太陽が動いて見えるわけ ― 地球の自転",sim:"earth",
+  p:["太陽の1日の動きは、じつは見かけの動きです。本当は、地球が[[{地軸:ちじく}]]を中心に、1日に1回転しています。これを地球の[[{自転:じてん}]]といいます。",
+     "‹h=12›自転の向きは、西から東です。‹h=18›だから太陽は、反対に、東から西へ動いて見えます。",
+     "このように、1日に1回、天体が地球のまわりを回って見える動きを[[{日周運動:にっしゅううんどう}]]といいます。",
+     "360°を24時間で割ると、1時間に15°ずつ動いて見えることがわかります。"],
+  wide:"電車に乗ると、外の景色がうしろへ流れて見えますね。動いているのは電車のほうです。太陽の動きも、これと同じです。",
+  pfig:F=>[{cap:"北極側から見た地球と時刻",svg:F.earthTime(null)}],
+  point:"地球の自転は「西から東」。太陽や星の見かけの動きは、その反対の「東から西」。",
+  exam:"「太陽が東から西へ動いて見えるのはなぜか」→「地球が西から東へ自転しているから」と書けるようにします。"},
+ {h:"③ 透明半球で、太陽の動きを記録する",
+  p:["太陽の動きは、[[{透明半球:とうめいはんきゅう}]]に印をつけて調べます。サインペンの先の影が、円の中心にくるようにして印をつけます。",
+     "1時間ごとの印の間かくは、どこも同じ長さになります。これは、太陽の動く速さが一定、つまり地球の自転の速さが一定だからです。",
+     "印をなめらかな線で結び、ふちまでのばします。ふちと交わった点が、日の出と日の入りの位置です。"],
+  figs:[{cap:"1時間ごとにつけた印",svg:Figs.dome({marks:1,o:"円の中心"})},{cap:"印を紙テープに写しとったもの",svg:Figs.tape({hrs:[9,10,11,12,13],a:"□cm",b:"1時間分"})}],
+  point:"印の間かくが同じ → 1時間に進む長さがわかる → 日の出や南中の時刻が計算できます。",
+  exam:"円の中心は「観測者の位置」。ペン先の影を中心に合わせることと、間かくが等しい理由がよく出ます。"},
+ {h:"④ 時刻と方位 ― 地球の上に立って考える",sim:"earth",
+  p:["‹h=12›地球を北極側から見ると、反時計回りに自転しています。太陽の光が正面から当たる場所が、正午です。",
+     "‹h=18›そこから90°回ったところが夕方、‹h=24›太陽の反対側が真夜中、‹h=30›さらに90°回ったところが明け方です。",
+     "北極の方向が北です。‹h=18›北を向いて立つと、右手が東、左手が西になります。図に方位を書くときは、まず北極に向けて「北」を書き、次に右手側へ「東」を書きます。"],
+  wbf:F=>F.earthTime(null,{q:1}),
+  wb:[{q:"北極側から見た地球です。①〜④の時刻を選びましょう。",blanks:[{m:"①",a:"正午"},{m:"②",a:"夕方"},{m:"③",a:"真夜中"},{m:"④",a:"明け方"}],note:"太陽の光が正面から当たる①が正午。そこから反時計回りに、夕方 → 真夜中 → 明け方です。"}],
+  point:"この図は、月や金星の問題でもそのまま使います。「正午 → 夕方 → 真夜中 → 明け方」は反時計回り。",
+  exam:"夕方の地点では、太陽は西の方向にあります。明け方の地点では、東の方向にあります。"}],
+ fill:["空を大きな球の面だと考えたものを【天球】という。","太陽が真南にくることを【南中】という。","地球は【地軸】を中心に、1日に1回【自転】している。","地球の自転の向きは【西から東】である。","太陽や星が1日に1回まわって見える動きを【日周運動】という。","太陽は1時間に【15°】ずつ動いて見える。"],
+ kj:[["太陽が東から西へ動いて見えるのは、なぜですか。","地球が西から東へ自転しているから。"],["透明半球の1時間ごとの印の間かくが、どこも同じになるのはなぜですか。","地球が一定の速さで自転しているから。"]],
+ calc:[
+  {t:"透明半球と日の出の時刻",fig:Figs.tape({hrs:[9,10,11,12,13],a:"7.5cm",b:"2.5cm"}),given:"1時間ごとの間かくは2.5cm、日の出の点から9時の印までは7.5cmでした。日の出の時刻を求めます。",
+   subs:[{ask:"7.5cm は、何時間分ですか。",line:"7.5 ÷ [2.5] ＝ [3] 時間",how:"1時間で2.5cm進みます。7.5cmの中に2.5cmがいくつ入るかを考えます。"},{ask:"9時の3時間前は、何時ですか。",line:"9 − [3] ＝ [6] 時",how:"日の出は9時より前なので、ひき算です。"}]},
+  {t:"透明半球と日の出の時刻（分まで）",fig:Figs.tape({hrs:[8,9,10,11,12],a:"5cm",b:"2cm"}),given:"1時間ごとの間かくは2cm、日の出の点から8時の印までは5cmでした。日の出の時刻を求めます。",
+   subs:[{ask:"5cm は、何時間分ですか。",line:"5 ÷ [2] ＝ [2.5] 時間",how:"1時間で2cm進みます。"},{ask:"2.5時間を、時間と分になおしましょう。",line:"[2] 時間 [30] 分",how:"0.5時間は、60分の半分です。"},{ask:"8時の2時間30分前は、何時何分ですか。",line:"[5] 時 [30] 分",how:"8時の2時間前は6時。そこから、さらに30分前です。"}]},
+  {t:"太陽が動く角度",fig:"",given:"太陽は、1日（24時間）で1まわり（360°）して見えます。",
+   subs:[{ask:"1時間に何度動きますか。",line:"360 ÷ [24] ＝ [15]°",how:"1まわりの角度を、24時間で割ります。",find:"15°"},{ask:"4時間では何度動きますか。",line:"15 × [4] ＝ [60]°",how:"1時間分の角度に、時間をかけます。",find:"角度"}]}],
+ quiz:[
+  {s:0,q:"空を大きな球の面だと考えたものを、何というか。",c:["天球","地球","天頂","透明半球"],e:"太陽や星がはりついて見える、大きな球の面が天球です。"},
+  {s:0,q:"太陽が真南にくることを、何というか。",c:["南中","天頂","自転","日の入り"],e:"南中のとき、太陽の高度は1日でいちばん高くなります。"},
+  {s:1,q:"太陽の1日の動きが起こる原因は、どれか。",c:["地球の自転","地球の公転","太陽の自転","月の公転"],e:"1日の動きは、地球が1日に1回自転しているために見える動きです。"},
+  {s:1,q:"地球の自転の向きは、どれか。",c:["西から東","東から西","北から南","南から北"],e:"西から東へ自転するので、太陽は反対の東から西へ動いて見えます。"},
+  {s:2,q:"透明半球に印をつけるとき、ペン先の影をどこに合わせるか。",c:["円の中心","円のふち","天頂の真下以外の場所","真南の点"],e:"円の中心は、観測者がいる位置にあたります。"},
+  {s:2,q:"透明半球で、1時間ごとの印の間かくはどうなるか。",c:["どこも同じ","正午に近いほど長い","朝ほど長い","夕方ほど長い"],e:"地球の自転の速さが一定なので、間かくは同じになります。"},
+  {s:3,q:"北極側から見ると、地球はどちら回りに自転しているか。",c:["反時計回り","時計回り","1日ごとに変わる","季節によって変わる"],e:"北極側から見ると、自転も公転も反時計回りです。"},
+  {s:3,q:"夕方の地点から見ると、太陽はどの方角にあるか。",c:["西","東","南","北"],e:"夕方、太陽は西にしずみます。"}]});
+
+UNITS.push({no:2,title:"星の1日の動き",short:"星の1日",page:"1日の動き",era:"北極星と、方位ごとの星の動き",
+ catch:"星も太陽と同じように、東からのぼって西にしずみます。方位ごとの見え方を、動かしながらつかみましょう。",
+ flowSteps:["星も東→南→西","北は反時計回り","中心は北極星","1時間に15°"],
+ secs:[
+ {h:"① 東・南・西の空の星",sim:"star",
+  p:["星の1日の動きも、太陽と同じ日周運動です。原因は、地球の[[{自転:じてん}]]です。",
+     "‹d=1;h=0›東の空の星は、‹h=4›右ななめ上にのぼっていきます。",
+     "‹d=2;h=0›南の空の星は、‹h=4›東から西へ、弧をえがいて動きます。",
+     "‹d=3;h=0›西の空の星は、‹h=3.5›右ななめ下にしずんでいきます。"],
+  pfig:F=>["東","南","西"].map(d=>({cap:d+"の空",svg:F.sky(d,3),n:3})),
+  point:"東＝右上へ、南＝左から右へ、西＝右下へ。どの空も、右へ向かって動くと覚えます。",
+  exam:"星の動きの図から方位を答える問題が定番です。「右上なら東」「右下なら西」。"},
+ {h:"② 北の空の星",sim:"star",
+  p:["‹d=0;h=0›北の空の星は、[[{北極星:ほっきょくせい}]]を中心に、‹h=4›[[{反時計回り:はんとけいまわり}]]に回って見えます。",
+     "北斗七星は、おおぐま座の一部です。北極星は、こぐま座の星です。",
+     "北極星は、[[{地軸:ちじく}]]を北にのばした先の近くにあります。だから、ほとんど動かないように見えます。",
+     "北極星の高度は、その場所の緯度とほぼ同じです。北緯35°の場所なら、約35°の高さに見えます。"],
+  wide:"コマが回るとき、まわりは大きく動きますが、真ん中の軸は動きません。北極星は、その軸の先にある星です。",
+  pfig:F=>[{cap:"北の空（3時間の動き）",svg:F.sky("北",3)}],
+  point:"北の空だけは、円をえがいて反時計回り。中心の北極星は動きません。",
+  exam:"「北極星がほとんど動かない理由」→「地軸の延長線の近くにあるから」。"},
+ {h:"③ 星は1時間に何度動く？",
+  p:["星は、24時間で1まわり、つまり360°動いて見えます。だから、1時間に[[15°]]ずつ動きます。",
+     "2時間なら30°、3時間なら45°です。角度がわかれば、何時間たったかも計算できます。"],
+  figs:[{cap:"2時間ごとのオリオン座の位置",svg:Figs.monthly(["18時","20時","22時","0時","2時"],"2時間で30°")}],
+  point:"角度 ＝ 15° × 時間。時間を求めたいときは、角度 ÷ 15° です。",
+  exam:"「北斗七星が60°動いた。何時間たったか」→ 60 ÷ 15 ＝ 4時間。"},
+ {h:"④ 図を見て、方位を当てよう",
+  p:["星の動きの線を見て、どの方位の空かを考えます。まず円になっていれば北です。",
+     "右上がりなら東、右下がりなら西、横に弧をえがいていれば南です。"],
+  wbf:F=>`<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">${[["①","南"],["②","西"],["③","北"],["④","東"]].map(([m,d])=>F.sky(d,3,{q:m,nolab:1,id:"q"}).replace(/<text[^>]*>(←|[^<]*→)[^<]*<\/text>/g,"")).join("")}</div>`,
+  wb:[{q:"①〜④は、東・西・南・北のどの空ですか。",blanks:[{m:"①",a:"南の空"},{m:"②",a:"西の空"},{m:"③",a:"北の空"},{m:"④",a:"東の空"}],note:"円をえがいて回るのが北。右上へのぼるのが東、右下へしずむのが西、弧をえがいて右へ動くのが南です。"}],
+  point:"迷ったら、太陽を思い出します。太陽も、東からのぼり、南を通り、西にしずみます。"}],
+ fill:["東の空の星は、【右ななめ上】に動いて見える。","西の空の星は、【右ななめ下】に動いて見える。","北の空の星は、【北極星】を中心に【反時計回り】に動いて見える。","星は1時間に【15°】ずつ動いて見える。","星の1日の動きの原因は、地球の【自転】である。"],
+ kj:[["北極星が、ほとんど動かないように見えるのはなぜですか。","北極星が、地軸を北にのばした先の近くにあるから。"],["南の空の星が、東から西へ動いて見えるのはなぜですか。","地球が西から東へ自転しているから。"]],
+ calc:[
+  {t:"星が動く角度",fig:"",given:"北の空の北斗七星を、19時から22時まで観察しました。",
+   subs:[{ask:"何時間たちましたか。",line:"22 − [19] ＝ [3] 時間",how:"あとの時刻から、前の時刻をひきます。"},{ask:"何度動きましたか。",line:"15 × [3] ＝ [45]°",how:"1時間に15°動きます。",find:"角度"}]},
+  {t:"角度から時刻を求める",fig:"",given:"20時に見た星が、反時計回りに60°動いた位置に見えるのは何時ですか。",
+   subs:[{ask:"60°動くのに、何時間かかりますか。",line:"60 ÷ [15] ＝ [4] 時間",how:"角度を、1時間分の15°で割ります。",find:"時間"},{ask:"それは何時ですか（24時になったら0時です）。",line:"20 ＋ [4] ＝ 24 → [0] 時",how:"24時は、つぎの日の0時と同じです。"}]},
+  {t:"前の時刻を求める",fig:"",given:"真夜中0時に南中した星は、21時には、南中の位置から何度東にありましたか。",
+   subs:[{ask:"21時は、0時の何時間前ですか。",line:"24 − [21] ＝ [3] 時間",how:"0時を24時と考えます。"},{ask:"何度東にありましたか。",line:"15 × [3] ＝ [45]°",how:"星は東から西へ動くので、前の時刻には東側にあります。",find:"角度"}]}],
+ quiz:[
+  {s:0,q:"東の空の星は、どのように動いて見えるか。",c:["右ななめ上","右ななめ下","左ななめ上","左ななめ下"],e:"東からのぼって、南（右）の方へ上がっていきます。"},
+  {s:0,q:"西の空の星は、どのように動いて見えるか。",c:["右ななめ下","右ななめ上","左ななめ下","真下"],e:"南（左）の方から、右ななめ下へしずみます。"},
+  {s:1,q:"北の空の星は、どのように動いて見えるか。",c:["北極星を中心に反時計回り","北極星を中心に時計回り","東から西へまっすぐ","動かない"],e:"北の空では、北極星を中心に反時計回りです。"},
+  {s:1,q:"北極星がほとんど動かないように見えるのは、なぜか。",c:["地軸の延長線の近くにあるから","地球にとても近いから","とても明るいから","地球と同じ速さで動くから"],e:"回転の軸の先にあるので、動かないように見えます。"},
+  {s:1,q:"北緯35°の場所では、北極星の高度は約何度か。",c:["35°","55°","90°","15°"],e:"北極星の高度は、その場所の緯度とほぼ同じです。"},
+  {s:2,q:"星は、1時間に約何度動いて見えるか。",c:["15°","1°","30°","60°"],e:"360°÷24時間＝15°です。"},
+  {s:2,q:"星が45°動くのに、何時間かかるか。",c:["3時間","2時間","4時間","45時間"],e:"45÷15＝3時間です。"},
+  {s:3,q:"この図は、どの方位の空の星の動きか。",f:Figs.sky("東",3,{q:"？",nolab:1,id:"z"}).replace(/<text[^>]*>(←|[^<]*→)[^<]*<\/text>/g,""),c:["東の空","西の空","南の空","北の空"],e:"右ななめ上に動いているので、東の空です。"}]});
+
+UNITS.push({no:3,title:"星座の1年の動きと公転",short:"星座の1年",page:"1年の動き",era:"地球の公転・年周運動・黄道",
+ catch:"夏はさそり座、冬はオリオン座。季節によって見える星座が変わるのは、地球が太陽のまわりを回っているからです。",
+ flowSteps:["地球は太陽を回る（公転）","季節で星座が変わる","1か月に30°","黄道"],
+ secs:[
+ {h:"① 地球の公転と季節の星座",sim:"orbit",
+  p:["地球は、1年に1回、太陽のまわりを回っています。これを地球の[[{公転:こうてん}]]といいます。北極側から見ると、向きは反時計回りです。",
+     "真夜中には、太陽と反対の方向の星座が、南の空に見えます。‹m=12›12月の真夜中には、おうし座が南に見えます。",
+     "‹m=15›3月はしし座、‹m=18›6月はさそり座、‹m=21›9月はみずがめ座です。",
+     "‹m=18›太陽と同じ方向にある星座は、昼間の空にあるので見ることができません。6月のおうし座が、そうです。"],
+  wide:"部屋の真ん中に明かり（太陽）を置き、そのまわりを歩きます。明かりに背中を向けると、立つ場所によって、見えるかべの絵がちがいますね。",
+  pfig:F=>[{cap:"12月の地球と星座（黄色＝真夜中に南中／赤＝見えない）",svg:F.orbit(12)}],
+  point:"「太陽の反対側の星座」が真夜中に南中。「太陽と同じ側の星座」は見えない。",
+  exam:"夏のさそり座、冬のおうし座・オリオン座は必ず覚えます。"},
+ {h:"② 同じ時刻に見る星は、1か月に30°動く",
+  p:["毎月、同じ時刻に同じ星座を見ると、少しずつ東から西へ位置が変わっていきます。1年で1まわりするので、これを星の[[{年周運動:ねんしゅううんどう}]]といいます。",
+     "360°を12か月で割ると、1か月に約[[30°]]です。1日では約1°です。",
+     "30°は、日周運動の2時間分です。だから、同じ位置に見える時刻は、1か月に2時間ずつ早くなります。1日では、約4分ずつです。"],
+  figs:[{cap:"毎月15日・20時に見えるオリオン座",svg:Figs.monthly(["12月","1月","2月","3月","4月"],"1か月で30°")}],
+  point:"1日の動きは「1時間に15°」、1年の動きは「1か月に30°」。どちらも東から西です。",
+  exam:"「1か月後の同じ時刻」→ 西へ30°。「1か月後に同じ位置」→ 2時間早い時刻。"},
+ {h:"③ 黄道 ― 太陽の通り道",sim:"orbit",
+  p:["‹m=12›地球が公転すると、地球から見た太陽の方向も変わります。‹m=18›そのため太陽は、星座の間を動いていくように見えます。",
+     "この天球上の太陽の通り道を[[{黄道:こうどう}]]といいます。‹m=24›太陽は黄道を、西から東へ、1年かけて1まわりします。"],
+  point:"黄道の近くにある12の星座を、黄道12星座といいます。星うらないでおなじみの星座です。",
+  exam:"星座は「東から西」、黄道上の太陽は「西から東」。向きが反対なので注意します。"},
+ {h:"④ 真夜中に、東・南・西に見える星座",sim:"orbit",
+  p:["図の地球に、自分で方位を書いてみましょう。真夜中の地点は、太陽の反対側です。北極に向けて北、右手側が東、左手側が西、太陽と反対の方向が南です。",
+     "‹m=15›たとえば3月の真夜中なら、南にしし座、東にさそり座、西におうし座が見えます。これからのぼってくる東の星座が、次の季節の星座です。"],
+  figs:[{cap:"3月の真夜中の地点と方位",svg:Figs.orbit(3,{dir:1})}],
+  tbl:`<div class="scroll"><table><thead><tr><th>季節（月）</th><th>真夜中に南中</th><th>太陽と同じ方向（見えない）</th></tr></thead><tbody><tr><td>春（3月）</td><td>しし座</td><td>みずがめ座</td></tr><tr><td>夏（6月）</td><td>さそり座</td><td>おうし座</td></tr><tr><td>秋（9月）</td><td>みずがめ座</td><td>しし座</td></tr><tr><td>冬（12月）</td><td>おうし座</td><td>さそり座</td></tr></tbody></table></div>`,
+  wb:[{q:"真夜中に、南の空に見える星座を選びましょう。",blanks:[{m:"春",a:"しし座"},{m:"夏",a:"さそり座"},{m:"秋",a:"みずがめ座"},{m:"冬",a:"おうし座"}],note:"半年ずらすと、太陽と同じ方向の星座になり、見えなくなります。"}],
+  point:"春と秋、夏と冬は、ちょうど反対側。表の左右が入れかわっています。",
+  exam:"冬のオリオン座はおうし座の近く、秋のペガスス座はみずがめ座の近くにあります。問題によっては、こちらの名前で出ます。"}],
+ fill:["地球が太陽のまわりを1年に1回まわることを【公転】という。","同じ時刻に見える星座は、1か月に約【30°】、【東から西】へ動く。","星の1年の動きを【年周運動】という。","同じ位置に見える時刻は、1か月に【2時間】ずつ早くなる。","天球上の太陽の通り道を【黄道】という。"],
+ kj:[["季節によって、見える星座が変わるのはなぜですか。","地球が太陽のまわりを公転しているから。"],["6月に、おうし座を見ることができないのはなぜですか。","おうし座が、地球から見て太陽と同じ方向にあるから。"]],
+ calc:[
+  {t:"何か月後の同じ時刻",fig:"",given:"1月15日の20時に、南東の空に見えた星座があります。3か月後の同じ時刻には、何度西へ動いていますか。",
+   subs:[{ask:"1か月に何度動きますか。",line:"360 ÷ [12] ＝ [30]°",how:"1年（12か月）で1まわり（360°）です。"},{ask:"3か月では何度ですか。",line:"30 × [3] ＝ [90]°",how:"1か月分の30°に、月の数をかけます。"}]},
+  {t:"同じ位置に見える時刻",fig:"",given:"12月15日の0時に南中した星座は、2月15日には何時に南中しますか。",
+   subs:[{ask:"何か月たちましたか。",line:"[2] か月",how:"12月 → 1月 → 2月と数えます。"},{ask:"何度西へずれましたか。",line:"30 × [2] ＝ [60]°",how:"1か月に30°ずつです。"},{ask:"60°は、日周運動の何時間分ですか。",line:"60 ÷ [15] ＝ [4] 時間",how:"1時間に15°動きます。",find:"時間"},{ask:"0時（24時）の4時間前は何時ですか。",line:"24 − [4] ＝ [20] 時",how:"西へ進んでいる分だけ、早い時刻に南中します。"}]},
+  {t:"月と時刻の両方が変わる",fig:"",given:"2月15日の20時に南中した星座は、3月15日の22時には、南中の位置から何度西にありますか。",
+   subs:[{ask:"1か月の動きは何度ですか。",line:"30 × [1] ＝ [30]°",how:"年周運動の分です。"},{ask:"20時から22時までの動きは何度ですか。",line:"15 × [2] ＝ [30]°",how:"日周運動の分です。",find:"角度"},{ask:"あわせて何度ですか。",line:"30 ＋ [30] ＝ [60]°",how:"どちらも東から西なので、たし算です。"}]}],
+ quiz:[
+  {s:0,q:"地球が太陽のまわりを1年に1回まわることを、何というか。",c:["公転","自転","日周運動","南中"],e:"太陽のまわりを回るのが公転、地軸を中心に回るのが自転です。"},
+  {s:0,q:"6月の真夜中に、南の空に見える星座はどれか。",c:["さそり座","おうし座","しし座","みずがめ座"],e:"6月は、太陽と反対の方向にさそり座があります。"},
+  {s:0,q:"12月の真夜中に、南の空に見える星座はどれか。",c:["おうし座","さそり座","しし座","みずがめ座"],e:"冬はおうし座やオリオン座が見えます。"},
+  {s:0,q:"ある季節に見ることができない星座は、どの方向にあるか。",c:["太陽と同じ方向","太陽と反対の方向","北極星の方向","天頂の方向"],e:"太陽と同じ方向の星座は、昼間の空にあって見えません。"},
+  {s:1,q:"同じ時刻に見える星座は、1か月に約何度動くか。",c:["30°","15°","1°","90°"],e:"360°÷12か月＝30°です。"},
+  {s:1,q:"同じ星座が同じ位置に見える時刻は、1か月後にはどうなるか。",c:["2時間早くなる","2時間おそくなる","1時間早くなる","変わらない"],e:"30°は日周運動の2時間分。西へ進んでいる分だけ、早くなります。"},
+  {s:2,q:"天球上の、太陽の通り道を何というか。",c:["黄道","天頂","地軸","公転面"],e:"太陽は黄道を、1年かけて1まわりします。"},
+  {s:2,q:"太陽は黄道を、どの向きに動いて見えるか。",c:["西から東","東から西","北から南","動かない"],e:"星の年周運動と反対の、西から東です。"}]});
+
+UNITS.push({no:4,title:"季節の変化と地軸の傾き",short:"季節の変化",page:"1年の動き",era:"南中高度・昼の長さ・気温",
+ catch:"夏は暑く、冬は寒い。その理由は「地軸が傾いたまま公転しているから」です。南中高度の計算もできるようにします。",
+ flowSteps:["地軸が23.4°傾いている","南中高度が変わる","昼の長さが変わる","気温が変わる"],
+ secs:[
+ {h:"① 地軸を傾けたまま公転する",sim:"season",
+  p:["地球の地軸は、[[{公転面:こうてんめん}]]に垂直な方向に対して、[[23.4°]]傾いています。そして、傾きの向きを変えずに公転しています。",
+     "‹m=6›北極側が太陽のほうに傾くときが[[{夏至:げし}]]です。日本では太陽が高くのぼり、昼が長くなります。",
+     "‹m=12›反対に、北極側が太陽と反対のほうに傾くときが[[{冬至:とうじ}]]です。太陽は低く、昼が短くなります。",
+     "‹m=15›間にあるのが[[{春分・秋分:しゅんぶん しゅうぶん}]]で、昼と夜の長さがほぼ同じになります。"],
+  figs:[{cap:"地軸の向きを変えずに公転する地球",svg:Figs.seasons()},{cap:"釣りざおで見分ける、夏と冬",svg:Figs.fishing()}],
+  wide:"地軸を、北極側へのばした「釣りざお」だと思ってください。糸をたらして、太陽を釣り上げられれば夏です。反対側にたれて釣れなければ、冬です。",
+  point:"地軸の釣りざおで、太陽が釣れたら夏、釣れなければ冬。公転の向きは反時計回りなので、夏の次が秋です。",
+  exam:"「季節の変化が起こる理由」→「地球が、地軸を傾けたまま公転しているから」。「傾けたまま」と「公転」の両方を書きます。公転面との角度を聞かれたら66.6°です。"},
+ {h:"② 南中高度の求め方",
+  p:["南中高度は、緯度がわかれば計算で求められます。",
+     "春分・秋分の日は、90°から緯度をひきます。北緯35°なら、90−35で55°です。",
+     "夏至の日は、そこに23.4°をたします。55＋23.4で78.4°です。",
+     "冬至の日は、そこから23.4°をひきます。55−23.4で31.6°です。"],
+  tbl:`<div class="scroll"><table><thead><tr><th>時期</th><th>南中高度の式</th><th>北緯35°の場所</th></tr></thead><tbody><tr><td>春分・秋分</td><td>90° − 緯度</td><td>55°</td></tr><tr><td>夏至</td><td>90° − 緯度 ＋ 23.4°</td><td>78.4°</td></tr><tr><td>冬至</td><td>90° − 緯度 − 23.4°</td><td>31.6°</td></tr></tbody></table></div>`,
+  wide:"まず春分・秋分の「90−緯度」だけを覚えます。夏は太陽が高いから「たす」、冬は低いから「ひく」と考えれば、3つ丸暗記しなくても大丈夫です。",
+  point:"基本は「90° − 緯度」。夏はたす、冬はひく。",
+  exam:"緯度は問題文に書いてあります。小数のたし算・ひき算を、筆算でていねいに。"},
+ {h:"③ 日の出・日の入りの位置と昼の長さ",sim:"sun3",
+  p:["‹s=1;t=12›春分・秋分の日、太陽は真東からのぼり、真西にしずみます。",
+     "‹s=0›夏至の日は、真東より北寄りからのぼり、真西より北寄りにしずみます。通り道が長いので、昼が長くなります。",
+     "‹s=2›冬至の日は、真東より南寄りからのぼり、真西より南寄りにしずみます。通り道が短いので、昼が短くなります。"],
+  pfig:F=>[{cap:"季節による太陽の通り道",svg:F.dome({all:"eq"})}],
+  point:"夏は北寄り、冬は南寄り。3本の通り道は、平行にならんでいます。",
+  exam:"透明半球の図で、いちばん北側（高い）線が夏至、いちばん南側（低い）線が冬至です。"},
+ {h:"④ なぜ夏は暑く、冬は寒いのか",sim:"season",
+  p:["‹m=6›太陽の高度が高いと、同じ広さの地面が受ける光の量が多くなります。‹m=12›高度が低いと、光が広い範囲に広がるので、少なくなります。",
+     "‹m=18›夏は、南中高度が高く、昼も長いので、地面がよくあたためられます。冬は、その反対です。"],
+  wbf:F=>F.seasons({q:1}),
+  wb:[{q:"①〜④の地球は、日本ではいつの季節ですか。",blanks:[{m:"①",a:"夏至"},{m:"②",a:"秋分"},{m:"③",a:"冬至"},{m:"④",a:"春分"}],note:"①は北極側が太陽のほうに傾いているので夏至。反時計回りに、秋分 → 冬至 → 春分と進みます。"}],
+  pfig:F=>[{cap:"夏至の南中（北緯35°）",svg:F.noon(6),n:2},{cap:"冬至の南中（北緯35°）",svg:F.noon(12),n:2}],
+  wide:"懐中電灯を真上から当てると、せまい所が明るくなります。ななめから当てると、広がって暗くなります。太陽の光も同じです。",
+  point:"夏が暑い理由は2つ。「南中高度が高い」と「昼が長い」。",
+  exam:"「夏は地球が太陽に近いから」はまちがいです。距離ではなく、傾きが原因です。"}],
+ fill:["地軸は、公転面に垂直な方向に対して【23.4°】傾いている。","1年でいちばん南中高度が高い日は【夏至】である。","春分・秋分の南中高度は、【90°】から緯度をひいて求める。","冬至の日の出の位置は、真東より【南】寄りである。","昼と夜の長さがほぼ同じになるのは【春分・秋分】である。"],
+ kj:[["季節の変化が起こるのは、なぜですか。","地球が、地軸を傾けたまま公転しているから。"],["夏に気温が高くなる理由を、2つ書きましょう。","太陽の南中高度が高く、同じ面積の地面が受ける光の量が多いから。／昼の長さが長いから。"]],
+ calc:[
+  {t:"春分・秋分の南中高度",fig:Figs.noon(3,{lab:"？"}),given:"北緯36°の場所で、春分の日の南中高度を求めます。",
+   subs:[{ask:"90°から緯度をひきます。",line:"90 − [36] ＝ [54]°",how:"春分・秋分は「90° − 緯度」です。"}]},
+  {t:"夏至の南中高度",fig:Figs.noon(6,{lab:"？"}),given:"北緯36°の場所で、夏至の日の南中高度を求めます。",
+   subs:[{ask:"まず、春分・秋分の南中高度を求めます。",line:"90 − [36] ＝ [54]°",how:"基本の「90° − 緯度」です。"},{ask:"夏至は、23.4°をたします。",line:"54 ＋ [23.4] ＝ [77.4]°",how:"夏は太陽が高いので、たし算です。"}]},
+  {t:"冬至の南中高度",fig:Figs.noon(12,{lab:"？"}),given:"北緯40°の場所で、冬至の日の南中高度を求めます。",
+   subs:[{ask:"まず、春分・秋分の南中高度を求めます。",line:"90 − [40] ＝ [50]°",how:"基本の「90° − 緯度」です。"},{ask:"冬至は、23.4°をひきます。",line:"50 − [23.4] ＝ [26.6]°",how:"冬は太陽が低いので、ひき算です。50.0−23.4と考えます。"}]},
+  {t:"南中高度から緯度を求める",fig:"",given:"ある場所で、春分の日の南中高度は52°でした。この場所の緯度を求めます。",
+   subs:[{ask:"「90 − 緯度 ＝ 52」になります。緯度は何度ですか。",line:"90 − [52] ＝ [38]°",how:"90から52をひけば、緯度になります。"}]}],
+ quiz:[
+  {s:0,q:"地軸は、公転面に垂直な方向に対して何度傾いているか。",c:["23.4°","15°","30°","66.6°"],e:"23.4°です。66.6°は、公転面そのものとの間の角度です。"},
+  {s:0,q:"季節の変化が起こる原因はどれか。",c:["地軸を傾けたまま公転しているから","太陽との距離が大きく変わるから","自転の速さが変わるから","太陽の明るさが変わるから"],e:"地軸の傾きと公転によって、南中高度と昼の長さが変わります。"},
+  {s:1,q:"北緯35°の場所の、春分の日の南中高度はどれか。",c:["55°","35°","78.4°","31.6°"],e:"90−35＝55°です。"},
+  {s:1,q:"北緯35°の場所の、冬至の日の南中高度はどれか。",c:["31.6°","78.4°","55°","23.4°"],e:"90−35−23.4＝31.6°です。"},
+  {s:2,q:"夏至の日の、日の出の位置はどこか。",c:["真東より北寄り","真東より南寄り","真東","真南"],e:"夏は北寄りからのぼり、北寄りにしずみます。"},
+  {s:2,q:"昼の長さが1年でいちばん短い日はどれか。",c:["冬至","夏至","春分","秋分"],e:"冬至は太陽の通り道が短く、昼がいちばん短くなります。"},
+  {s:3,q:"同じ広さの地面が受ける光の量が、多いのはどんなときか。",c:["太陽の高度が高いとき","太陽の高度が低いとき","日の出のとき","日の入りのとき"],e:"高度が高いほど、光がせまい範囲に集まります。"},
+  {s:3,q:"夏に気温が高くなる理由として、正しいものはどれか。",c:["南中高度が高く、昼が長いから","地球が太陽に近づくから","太陽が大きくなるから","夜が長くなるから"],e:"距離ではなく、南中高度と昼の長さが理由です。"}]});
+
+
+
+UNITS.forEach(u=>u.secs.forEach(s=>{if(s.wbf&&s.wb)s.wb[0].fig=s.wbf(Figs)}));
+
+
+/* ===== 動かせる図 ===== */
+const SK=["夏至","春分・秋分","冬至"];
+const hm=t=>{t=((t%24)+24)%24;let h=Math.floor(t+1e-6),m=Math.round((t-h)*60);if(m===60){h++;m=0}return h%24+"時"+(m?m+"分":"")};
+const rng=(k,l,mn,mx,sp)=>({k,l,mn,mx,sp}),pick=(k,l,o)=>({k,l,o});
+const mon=m=>((Math.round(m)-1)%12+12)%12+1;
+const dayLen=k=>2*Figs.rise(Figs.DEC[k],35,-.83)/15;
+const lenT=x=>{const m=Math.round(x*6)*10;return Math.floor(m/60)+"時間"+(m%60?m%60+"分":"")};
+const SIMS={
+ sun:{t:"太陽を動かしてみよう",n:"つまみを動かすと時刻が変わります。季節も選べます（北緯35°の場所）。",s:{t:9,s:1},play:["t",4.5,19.5,3],
+  c:[rng("t",s=>"時刻　"+hm(s.t),4,20,.25),pick("s","季節",SK)],v:s=>[Figs.dome({t:s.t,s:SK[s.s],all:1,noon:Math.abs(s.t-12)<.01})],
+  i:s=>{const a=Figs.sunAt(s.t,SK[s.s]);return a.alt<0?`${hm(s.t)}：太陽は<b>地平線の下</b>です。`:`${hm(s.t)}：太陽は<b>${a.dir}</b>の空、高度は約<b>${Math.round(a.alt)}°</b>${Math.abs(s.t-12)<.01?"　← 南中です！":""}`}},
+ sun3:{t:"季節で、太陽の通り道をくらべよう",n:"季節のボタンをおして、日の出の位置と通り道の長さをくらべます（北緯35°）。",s:{t:12,s:1},play:["t",4.5,19.5,3],
+  c:[pick("s","季節",SK),rng("t",s=>"時刻　"+hm(s.t),4,20,.25)],v:s=>[Figs.dome({t:s.t,s:SK[s.s],all:1,noon:Math.abs(s.t-12)<.01})],
+  i:s=>{const k=SK[s.s];return `<b>${k}</b>　日の出：${["真東より<b>北寄り</b>","<b>真東</b>","真東より<b>南寄り</b>"][s.s]}　／　南中高度：<b>${[78.4,55,31.6][s.s]}°</b>　／　昼の長さ：約<b>${lenT(dayLen(k))}</b>`}},
+ earth:{t:"地球を自転させてみよう",n:"北極の真上から見た図です。立っている人の、時刻と方位を見ます。",s:{h:12},play:["h",12,36,3],
+  c:[rng("h",s=>"時刻　"+hm(s.h),12,36,.5)],v:s=>[Figs.earthTime(s.h)],
+  i:s=>{const h=s.h%24,z=h>=5&&h<=7?"太陽は<b>東</b>。明け方です。":h>7&&h<11?"太陽は<b>東と南の間</b>。午前です。":h>=11&&h<=13?"太陽は<b>南</b>。正午ごろです。":h>13&&h<17?"太陽は<b>南と西の間</b>。午後です。":h>=17&&h<=19?"太陽は<b>西</b>。夕方です。":h>=23||h<=1?"太陽は<b>地球の反対側</b>。真夜中です。":"太陽は見えません。夜です。";return `${hm(s.h)}：${z}`}},
+ star:{t:"星を動かしてみよう",n:"方位を選んで、つまみで時間を進めます。点線は、はじめの位置です。",s:{d:2,h:0},play:["h",0,4,1],
+  c:[pick("d","方位",["北","東","南","西"]),rng("h",s=>"たった時間　"+(Math.round(s.h*10)/10)+"時間",0,4,.1)],v:s=>[Figs.sky("北東南西"[s.d],s.h)],
+  i:s=>`${["北極星を中心に<b>反時計回り</b>に","<b>右ななめ上</b>へ","<b>東から西へ</b>、弧をえがいて","<b>右ななめ下</b>へ"][s.d]}動きます。　15° × ${Math.round(s.h*10)/10}時間 ＝ <b>${Math.round(s.h*15*10)/10}°</b>`},
+ orbit:{t:"地球を公転させてみよう",n:"月を変えて、真夜中に南に見える星座をさがします。",s:{m:12},play:["m",12,24,1.6],
+  c:[rng("m",s=>mon(s.m)+"月（中ごろ）",1,24,1)],v:s=>[Figs.orbit(s.m)],
+  i:s=>{const m=Math.round(s.m),z=d=>Figs.near(Figs.lamE(m)+d)+"座";return `${mon(m)}月の真夜中　南：<b>${z(0)}</b>　東：<b>${z(90)}</b>　西：<b>${z(-90)}</b><br>太陽と同じ方向で見えない：<b>${z(180)}</b>`}},
+ season:{t:"季節を進めてみよう",n:"はじめの図は宇宙から見た地球、次の図は北緯35°の地面に当たる、南中のときの光です。",s:{m:6},play:["m",6,18,2],two:1,
+  c:[rng("m",s=>mon(s.m)+"月21日ごろ",1,18,1)],v:s=>[Figs.tilt(s.m),Figs.noon(s.m)],
+  i:s=>{const m=mon(s.m),d=Figs.decM(s.m);return `${m}月${({3:"（春分）",6:"（夏至）",9:"（秋分）",12:"（冬至）"})[m]||""}　南中高度は約<b>${(55+d).toFixed(1)}°</b>、昼の長さは約<b>${lenT(2*Figs.rise(d,35,-.83)/15)}</b>です。${m===3||m===9?"<br>地軸がまっすぐに見えますが、実際は手前や奥に傾いています。":""}`}},
+ moon:{t:"月を公転させてみよう",n:"はじめの図は北極側から見たところ、次の図は地球から見た月です。時刻も変えられます。",s:{th:45,t:18},play:["th",0,360,45],two:1,
+  c:[rng("th",s=>"月の位置　新月から約"+Math.round((s.th%360)/360*29.5)+"日",0,360,5),pick("t","時刻",[["夕方（18時）",18],["21時",21],["真夜中（0時）",24],["3時",27],["明け方（6時）",30]])],v:s=>[Figs.moonOrbit(s.th),Figs.moonSky(s.th,s.t)],
+  i:s=>`<b>${Figs.moonName(s.th)}</b>　${hm(s.t)}には　→　<b>${Figs.moonWhere(s.th%360,s.t)}</b>`},
+ venus:{t:"金星を公転させてみよう",n:"地球を止めて、金星だけを動かした図です。形・大きさ・見える時刻を見ます。",s:{a:205},play:["a",95,445,35],two:1,
+  c:[rng("a",()=>"金星の位置",90,450,5)],v:s=>[Figs.venusOrbit(s.a),Figs.venusView(s.a)],
+  i:s=>{const v=Figs.venusCalc(s.a);return Math.abs(v.el)<8?"太陽と同じ方向にあるので、<b>見えません</b>。":`<b>${v.el>0?"夕方、西の空（よいの明星）":"明け方、東の空（明けの明星）"}</b>　大きさ：<b>${v.dist<.6?"大きい":v.dist<1.2?"中くらい":"小さい"}</b>　形：<b>${v.k<.38?"細い":v.k<.62?"半月のような形":"丸に近い"}</b>`}},
+ planet:{t:"惑星をくらべてみよう",n:"惑星をえらぶと、地球との大きさのちがいが見えます。",s:{i:4},c:[pick("i","惑星",Figs.PL.map(p=>p[0]))],v:s=>[Figs.planetCmp(Math.round(s.i))],
+  i:s=>{const p=Figs.PL[Math.round(s.i)];return `<b>${p[0]}</b>（${Math.round(s.i)<4?"地球型":"木星型"}惑星）　${p[6]}<br>直径：地球の${p[1]}倍　／　太陽からの距離：地球の${p[2]}倍　／　公転の周期：${p[3]}年　／　密度：${p[4]}g/cm³`}}
+};
+const SS={};for(const k in SIMS)SS[k]={...SIMS[k].s};
+const simBtns=c=>c.o.map((o,i)=>Array.isArray(o)?o:[o,i]);
+function simHtml(k){const S=SIMS[k],s=SS[k];
+  return `<div class="sim" data-sim="${k}"><div class="simh">🔭 ${S.t}<small>${S.n}</small></div><div class="simv${S.two?" two":""}">${S.v(s).map(x=>`<div>${x}</div>`).join("")}</div><div class="simc">${S.c.map(c=>c.o?`<div class="simb" role="group" aria-label="${c.l}">${simBtns(c).map(([t,v])=>`<button data-sk="${c.k}" data-sv="${v}" aria-pressed="${s[c.k]===v}">${t}</button>`).join("")}</div>`:`<label><span data-sl="${c.k}">${c.l(s)}</span><input type="range" data-sk="${c.k}" min="${c.mn}" max="${c.mx}" step="${c.sp}" value="${s[c.k]}"></label>`).join("")}${S.play?`<div class="simb"><button class="simp" data-splay="1">▶ 自動で動かす</button></div>`:""}</div><div class="simi">${S.i(s)}</div></div>`}
+function simDraw(k){const S=SIMS[k],s=SS[k];document.querySelectorAll(`.sim[data-sim="${k}"]`).forEach(w=>{const v=w.querySelectorAll(".simv>div");S.v(s).forEach((x,i)=>v[i].innerHTML=x);w.querySelector(".simi").innerHTML=S.i(s);
+  S.c.forEach(c=>{if(c.o)w.querySelectorAll(`button[data-sk="${c.k}"]`).forEach(b=>b.setAttribute("aria-pressed",+b.dataset.sv===s[c.k]));else{w.querySelector(`[data-sl="${c.k}"]`).textContent=c.l(s);const r=w.querySelector(`input[data-sk="${c.k}"]`);if(document.activeElement!==r||simRun)r.value=s[c.k]}});
+  const p=w.querySelector("[data-splay]");if(p)p.textContent=simRun&&simRun.k===k&&simRun.play?"⏸ 止める":"▶ 自動で動かす"})}
+let simRun=null;
+function simStop(){if(simRun){cancelAnimationFrame(simRun.r);const k=simRun.k;simRun=null;simDraw(k)}}
+function simPlay(k){const [p,a,b,v]=SIMS[k].play,s=SS[k];simStop();if(s[p]<a||s[p]>=b-.01)s[p]=a;let t0=null;const run=simRun={k,play:1};
+  const f=t=>{if(simRun!==run)return;if(!document.querySelector(`.sim[data-sim="${k}"]`)){simRun=null;return}const dt=t0==null?0:Math.min(.1,(t-t0)/1000);t0=t;s[p]=Math.min(b,s[p]+v*dt);if(s[p]>=b){simRun=null;const st=SIMS[k].c.find(c=>c.k===p).sp;s[p]=Math.round(b/st)*st;simDraw(k);return}simDraw(k);run.r=requestAnimationFrame(f)};run.r=requestAnimationFrame(f)}
+/* 音声解説に合わせて動かす */
+function simCue(k,tx){const steps=(tx.match(/‹(.+?)›/g)||[]).map(m=>Object.fromEntries(m.slice(1,-1).split(";").map(x=>{const [a,b]=x.split("=");return [a,+b]})));if(!k||!steps.length)return;simStop();
+  const s=SS[k],run=simRun={k};let n=0;const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const go=()=>{if(simRun!==run)return;if(n>=steps.length){simRun=null;simDraw(k);return}const to=steps[n++],fr={...s};let t0=null;const dur=RM?1:steps.length>4?900:1700;
+    SIMS[k].c.forEach(c=>{if(c.o&&to[c.k]!=null)s[c.k]=to[c.k]});
+    const f=t=>{if(simRun!==run)return;if(t0==null)t0=t;const q=Math.min(1,(t-t0)/dur),e=q*q*(3-2*q);SIMS[k].c.forEach(c=>{if(!c.o&&to[c.k]!=null)s[c.k]=fr[c.k]+(to[c.k]-fr[c.k])*e});simDraw(k);if(q<1)run.r=requestAnimationFrame(f);else setTimeout(go,RM?1200:450)};run.r=requestAnimationFrame(f)};go()}
+document.addEventListener("input",e=>{const t=e.target,w=t.closest&&t.closest(".sim");if(!w||!t.dataset.sk)return;simStop();SS[w.dataset.sim][t.dataset.sk]=+t.value;simDraw(w.dataset.sim)});
+document.addEventListener("click",e=>{const w=e.target.closest(".sim");if(!w)return;const k=w.dataset.sim,p=e.target.closest("[data-splay]"),b=e.target.closest("button[data-sk]");
+  if(p){if(simRun&&simRun.k===k&&simRun.play)simStop();else simPlay(k)}else if(b){simStop();SS[k][b.dataset.sk]=+b.dataset.sv;simDraw(k)}});
+
+const $=s=>document.querySelector(s);
+const C=COURSE;
+const esc=Figs.esc;
+const ruby=s=>s.replace(/\{([^:{}]+):([^{}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>");
+function fmt(s){
+  s=s.replace(/‹.*?›/g,"");
+  s=s.replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");
+  s=s.replace(/\[\[(.+?)\]\]/g,(m,x)=>{const [t,k]=x.split("=");return `<span class="rs" data-k="${esc(k||stripF(t))}" tabindex="0">${ruby(t)}</span>`});
+  s=s.replace(/\(\((.+?)\)\)/g,(m,x)=>{const [t,k]=x.split("=");return `<span class="gl" data-k="${esc(k||stripF(t))}" tabindex="0">${ruby(t)}</span>`});
+  return ruby(s);
+}
+const store={get(k,d){try{const v=localStorage.getItem(C.prefix+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(C.prefix+k,JSON.stringify(v));return true}catch(e){return false}}};
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),1600)}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const ansOf=q=>q.c[0];
+
+const MODES=[["flow","説明"],["calc","計算トレーニング"],["quiz","4択テスト"],["terms","用語"]];
+let st={u:0,m:"flow",sheet:false};
+{const h=(location.hash||"").slice(1).match(/^u(\d+)(?:-(\w+))?$/);
+ if(h){const i=UNITS.findIndex(u=>u.no==h[1]);if(i>=0)st.u=i;if(h[2]&&MODES.some(m=>m[0]===h[2]))st.m=h[2]}}
+const done=new Set(store.get("done",[]));
+
+function renderTabs(){
+  $("#units").innerHTML=`<div class="erarow" role="tablist" aria-label="講">${UNITS.map((u,i)=>`<button role="tab" aria-selected="${i==st.u}" data-u="${i}" title="第${u.no}講 ${esc(u.title)}"><b>${u.no}</b>${esc(u.short||u.title)}</button>`).join("")}</div>`;
+  const u=UNITS[st.u];
+  $("#modes").innerHTML=MODES.filter(([k])=>k!=="calc"||(u.calc&&u.calc.length)).map(([k,n])=>`<button role="tab" aria-selected="${k==st.m}" data-m="${k}">${n}</button>`).join("")+
+   C.ext(u).map(x=>`<a class="ext" href="${x[0]}"${x[2]?` target="_blank" rel="noopener"`:""}>${x[1]}</a>`).join("");
+}
+const head=u=>`<h2>第${u.no}講　${esc(u.title)}</h2><p class="meta">${esc(u.era)}／${esc(u.page)}</p>`;
+
+/* ----- V・A・Ωの図 ----- */
+const TRIF=C.tri.F;
+function triWidget(h){
+  return `<div class="triw" data-h="${h||""}">${Figs.tri(h||null,C.tri)}<div class="triform">${h?TRIF[h]:"求めたいものをタップしてかくそう"}</div>`+
+  `<div class="trib">${C.tri.L.map(l=>`<button data-hide="${l}" class="${h===l?"on":""}">${l}をかくす</button>`).join("")}<button data-hide="">もどす</button></div></div>`;
+}
+function setTri(box,l){const nl=box.dataset.h===l?"":l;box.outerHTML=triWidget(nl)}
+function openOhm(){
+  $("#popBox").innerHTML=`<span class="chip 法則">法則</span><h4>${C.pop?C.pop.title:"オームの法則"}</h4><p class="rd">${C.tri.name}：求めたいものをタップしてかくす</p>${triWidget("")}
+   <div class="dl"><b>使い方</b><p>${C.pop?C.pop.use:"V＝電圧〔ボルト〕、A＝電流〔アンペア〕、Ω＝抵抗〔オーム〕。上のVは「÷」の相手、下のAとΩは「×」でつながっています。（教科書の E・I・R は、V・A・Ω のことです）"}</p></div>
+   <div class="more">${C.pop?C.pop.more:"電流が「mA」のときは、先に1000で割って「A」に直してから使います。"}</div>
+   <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn fill" data-act="close">とじる</button></div>`;
+  $("#pop").classList.add("on");
+}
+
+/* ----- 流れで学ぶ ----- */
+function figs(s){return (s.figs||[]).map(f=>`<figure class="fig"><figcaption>${esc(f.cap)}</figcaption><div class="scroll">${f.svg}</div></figure>`).join("")}
+const keysIn=o=>{const strs=[];(function w(x){if(typeof x==="string")strs.push(x);else if(x&&typeof x==="object"&&!Array.isArray(x)||Array.isArray(x))Object.values(x).forEach(w)})(o&&o.p?{p:o.p,point:o.point,exam:o.exam,wide:o.wide}:o);
+  return [...new Set((strs.join("\n").match(/\[\[(.+?)\]\]/g)||[]).map(m=>{const x=m.slice(2,-2).split("=");return x[1]||stripF(x[0])}))].filter(k=>TERMS[k])};
+const unitKeys=u=>[...new Set(u.secs.flatMap(s=>keysIn(s)))];
+const short=d=>{const i=d.indexOf("。");return i>0?d.slice(0,i+1):d};
+function kpTable(s){const r=keysIn(s);if(!r.length)return "";
+  return `<details class="kp"><summary>📋 重要ポイントの整理（${r.length}語）</summary><div class="scroll"><table><thead><tr><th>重要語句</th><th>ポイント</th></tr></thead><tbody>${r.map(k=>`<tr><td>${esc(k)}<br><small>${esc(TERMS[k].r)}</small></td><td>${esc(short(TERMS[k].d))}</td></tr>`).join("")}</tbody></table></div>${s.point?`<div class="point">${fmt(s.point)}</div>`:""}</details>`}
+function flow(u){
+  return head(u)+`<div class="catch">${esc(u.catch)}</div>`+
+  `<section class="illus"><div class="steps">${u.flowSteps.map(s=>`<div><span>${esc(s)}</span></div>`).join("")}</div></section>`+
+  `<p class="howto">赤い字が重要語句。右下の「赤シート」で隠し、タップで1つずつめくれます。語句をタップすると説明が出ます。🔊で、めたんの音声解説が聞けます。</p>`+
+  u.secs.map((s,si)=>`<section class="card"><h3>${esc(s.h)}</h3>${s.p.map(p=>`<p>${fmt(p)}</p>`).join("")}${s.wide?`<div class="wide">${fmt(s.wide)}</div>`:""}${figs(s)}${s.sim?simHtml(s.sim):""}${s.tbl||""}${s.html||""}${wbHtml(s,u,si)}${s.point?`<div class="point">${fmt(s.point)}</div>`:""}${s.exam?`<div class="exam">${fmt(s.exam)}</div>`:""}${kpTable(s)}<div class="secbtns">${C.secTri?`<button class="btn ohm" data-act="ohm">${C.fab}</button>`:""}<button class="btn vobtn" data-act="voice" data-sec="${si}">🔊 音声解説</button>${secQs(u,si).length>=2?`<button class="btn secmini" data-act="mini" data-sec="${si}">${"①②③④⑤"[si]} のミニテスト</button>`:""}</div></section>`).join("")+
+  `<div class="row" style="justify-content:center;margin:20px 0 0"><button class="btn" style="border-color:var(--gold);color:var(--gold)" data-act="mini">ミニテスト（5問）</button>${u.calc&&u.calc.length?`<button class="btn fill" data-m="calc">✏️ 計算トレーニングへ</button>`:""}</div>`+
+  (C.pdf(u)?`<p class="howto" style="text-align:center">この講の印刷用プリント：<a href="${C.pdf(u)}" target="_blank" rel="noopener">PDF（A4・4ページ）</a></p>`:"");
+}
+
+
+/* ----- 語群から選んで当てはめる問題（図の①②③に語句を入れる） ----- */
+function wbHtml(s,u,si){
+  if(!s.wb||!s.wb.length)return "";
+  return s.wb.map((w,k)=>{
+    const bank=shuffle(w.bank||w.blanks.map(b=>b.a));
+    return `<div class="wb" data-wb="${u.no}-${si}-${k}"><div class="wbh">🧩 図を見て、語群から選んで当てはめよう</div>${w.fig?`<figure class="fig"><div class="scroll">${w.fig}</div></figure>`:""}
+    <p class="wbq">${fmt(w.q)}</p>
+    <div class="wbrows">${w.blanks.map((b,i)=>`<div class="wbr"><span class="wbn">${esc(b.m)}</span><button class="wbs" data-i="${i}" data-a="${esc(b.a)}">　</button>${b.s?`<span class="wbsfx">${fmt(b.s)}</span>`:""}</div>`).join("")}</div>
+    <div class="wbbank">${bank.map(t=>`<button class="wbc" data-t="${esc(t)}">${esc(t)}</button>`).join("")}</div>
+    <div class="row"><button class="btn fill" data-act="wbcheck">✓ 判定</button><button class="btn" data-act="wbreset">↻ やりなおし</button></div>
+    <div class="wbres"></div>${w.note?`<div class="wbnote" hidden>${fmt(w.note)}</div>`:""}</div>`}).join("")}
+function wbPick(box,chip){box.querySelectorAll(".wbc.sel").forEach(x=>x.classList.remove("sel"));if(!chip.disabled)chip.classList.add("sel")}
+function wbPut(box,slot){
+  if(slot.dataset.v){const c=[...box.querySelectorAll(".wbc")].find(x=>x.dataset.t===slot.dataset.v&&x.disabled);if(c)c.disabled=false;slot.dataset.v="";slot.textContent="　";slot.classList.remove("ok","ng");return}
+  const c=box.querySelector(".wbc.sel");if(!c){toast("先に、下の語群から語句をタップしてね");return}
+  slot.dataset.v=c.dataset.t;slot.textContent=c.dataset.t;c.disabled=true;c.classList.remove("sel")}
+function wbCheck(box){
+  let ok=0;const slots=[...box.querySelectorAll(".wbs")];
+  slots.forEach(s=>{const g=s.dataset.v===s.dataset.a;s.classList.toggle("ok",g);s.classList.toggle("ng",!g);if(g)ok++});
+  const r=box.querySelector(".wbres");r.innerHTML=ok===slots.length?"🎉 すべて正解！":`${ok} / ${slots.length} 正解。まちがいは赤くなっています。タップして入れかえてみよう。`;
+  if(ok===slots.length){const n=box.querySelector(".wbnote");if(n)n.hidden=false;burst(box)}}
+function wbReset(box){box.querySelectorAll(".wbs").forEach(s=>{s.dataset.v="";s.textContent="　";s.classList.remove("ok","ng")});box.querySelectorAll(".wbc").forEach(c=>{c.disabled=false;c.classList.remove("sel")});box.querySelector(".wbres").textContent="";const n=box.querySelector(".wbnote");if(n)n.hidden=true}
+
+
+/* ----- ミニテスト ----- */
+let mt=null;
+function termQ(k,u,keys){
+  const t=TERMS[k],re=new RegExp([k,t.r].filter(Boolean).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|"),"g");
+  const def=t.d.replace(re,"〇〇"),ok=x=>x!==k&&!x.includes(k)&&!k.includes(x);
+  let pool=shuffle((keys||[]).filter(x=>ok(x)&&TERMS[x].c===t.c));
+  const add=l=>{pool=pool.concat(shuffle(l.filter(x=>ok(x)&&!pool.includes(x))))};
+  if(pool.length<3)add(unitKeys(u).filter(x=>TERMS[x].c===t.c));
+  if(pool.length<3)add(Object.keys(TERMS).filter(x=>TERMS[x].c===t.c));
+  if(pool.length<3)add(Object.keys(TERMS));
+  const lead={単位:"この説明にあてはまる単位は？",器具:"この説明にあてはまる器具は？",法則:"この説明にあてはまる法則は？"}[t.c]||"この説明にあてはまる語句は？";
+  return {q:lead+"\n「"+def+"」",c:[k].concat(pool.slice(0,3)),e:k+"（"+t.r+"）"+(t.tip?"　"+t.tip:"")};
+}
+function secQs(u,si){
+  const own=u.quiz.filter(q=>q.s===si),ks=keysIn(u.secs[si]);
+  const qs=shuffle(own).slice(0,5);
+  shuffle(ks).forEach(k=>{if(qs.length<5)qs.push(termQ(k,u,ks))});
+  return shuffle(qs);
+}
+function miniOpen(u,sec){
+  let qs,title;
+  if(sec!=null){title=u.secs[sec].h;qs=secQs(u,sec)}else{title="第"+u.no+"講　"+u.title;qs=shuffle(u.quiz).slice(0,5)}
+  mt={u:u.no,sec,title,items:qs.map(q=>({q,ch:shuffle(q.c),ans:null}))};
+  miniRender();$("#pop").classList.add("on");$("#popBox").scrollTop=0;
+}
+function miniRender(){
+  const dn=mt.items.filter(x=>x.ans!=null),ok=dn.filter(x=>x.ans===ansOf(x.q)).length,n=mt.items.length;
+  $("#popBox").innerHTML=`<span class="chip">ミニテスト</span><h4 style="font-size:21px">${esc(mt.title)}</h4><p class="rd">${n}問をいっぺんに。答えをタップしよう。</p>`+
+   mt.items.map((x,k)=>{const q=x.q,A=ansOf(q),d=x.ans!=null;
+    return `<div class="mtq">${q.f?`<div class="qfig fig">${q.f}</div>`:""}<p class="q">${k+1}. ${esc(q.q)}</p><div class="choices">${x.ch.map((c,j)=>{let cl="";if(d){if(c===A)cl="ok";else if(c===x.ans)cl="ng"}return `<button class="${cl}" data-mt="${k}:${j}" ${d?"disabled":""}><b>${"アイウエ"[j]}</b>${esc(c)}</button>`}).join("")}</div>${d?`<div class="fb ${x.ans===A?"ok":"ng"}"><strong>${x.ans===A?"⭕ 正解！":"✖ 正解は「"+esc(A)+"」"}</strong><br>${esc(q.e||"")}</div>`:""}</div>`}).join("")+
+   (dn.length===n?`<div class="card" style="text-align:center;margin-top:12px"><div class="score">${ok} / ${n}</div><p>${ok===n?"全問正解！すばらしい！":ok>=n*0.6?"いい調子！":"説明をもう一度読んでみよう。"}</p></div>`:"")+
+   `<div class="row" style="justify-content:flex-end;margin-top:10px">${dn.length===n?`<button class="btn" data-act="mini" ${mt.sec!=null?`data-sec="${mt.sec}"`:""}>別の問題でもう一度</button>`:""}<button class="btn fill" data-act="close">とじる</button></div>`;
+}
+
+/* ----- 語句ポップ ----- */
+function popTerm(k){
+  const t=TERMS[k];if(!t)return;
+  $("#popBox").innerHTML=`<span class="chip ${t.c}">${t.c}</span><h4>${esc(k)}</h4><p class="rd">${esc(t.r)}</p><p>${esc(t.d)}</p>${t.tip?`<div class="exam">${esc(t.tip)}</div>`:""}${t.rel?`<div class="dl"><b>あわせて見よう</b><div class="rels">${t.rel.filter(x=>TERMS[x]).map(x=>`<button class="relb" data-k="${esc(x)}">${esc(x)}</button>`).join("")}</div></div>`:""}<div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn fill" data-act="close">とじる</button></div>`;
+  $("#pop").classList.add("on");
+}
+
+/* ----- 4択テスト・用語 ----- */
+let qz=null;
+function quizStart(){const u=UNITS[st.u];qz={items:shuffle(u.quiz).map(q=>({q,ch:shuffle(q.c),ans:null})),i:0};}
+function quizView(){
+  const u=UNITS[st.u];if(!qz)quizStart();
+  if(qz.i>=qz.items.length){const ok=qz.items.filter(x=>x.ans===ansOf(x.q)).length,n=qz.items.length;
+    return head(u)+`<section class="card" style="text-align:center"><div class="score">${ok} / ${n}</div><p>${ok===n?"全問正解！すばらしい！":ok>=n*.7?"よくできました！まちがえたところを見直そう。":"説明にもどって、もう一度ためそう。"}</p><div class="row" style="justify-content:center"><button class="btn fill" data-act="qretry">もう一度</button><button class="btn" data-m="flow">説明にもどる</button></div></section>`}
+  const x=qz.items[qz.i],q=x.q,A=ansOf(q),d=x.ans!=null,n=qz.items.length;
+  return head(u)+`<section class="card"><div class="qhead"><span>第${qz.i+1}問 / ${n}</span><span>正解 ${qz.items.filter(y=>y.ans===ansOf(y.q)).length}</span></div><div class="bar"><i style="width:${qz.i/n*100}%"></i></div>${q.f?`<div class="qfig fig">${q.f}</div>`:""}<p class="q">${esc(q.q)}</p><div class="choices">${x.ch.map((c,j)=>{let cl="";if(d){if(c===A)cl="ok";else if(c===x.ans)cl="ng"}return `<button class="${cl}" data-q="${j}" ${d?"disabled":""}><b>${"アイウエ"[j]}</b>${esc(c)}</button>`}).join("")}</div>${d?`<div class="fb ${x.ans===A?"ok":"ng"}"><strong>${x.ans===A?"⭕ 正解！":"✖ 正解は「"+esc(A)+"」"}</strong><br>${esc(q.e||"")}</div><div class="row" style="justify-content:flex-end"><button class="btn fill" data-act="qnext">${qz.i+1>=n?"結果を見る":"つぎへ"}</button></div>`:""}</section>`;
+}
+function termsView(){const u=UNITS[st.u],ks=unitKeys(u);
+  return head(u)+`<p class="howto">タップすると説明が出ます。この講で出てきた語句です。</p><div class="terms">${ks.map(k=>`<button data-k="${esc(k)}">${esc(k)}<small>${esc(TERMS[k].r)}</small></button>`).join("")}</div>`}
+
+/* ----- 計算トレーニング（段階解法） ----- */
+const normNum=s=>String(s).replace(/[０-９．，]/g,c=>c==="．"||c==="，"?".":String.fromCharCode(c.charCodeAt(0)-65248)).replace(/[−－ー]/g,"-").replace(/\s+/g,"").replace(/,/g,".");
+function same(a,b){a=normNum(a);b=normNum(b);if(a===b)return true;const x=parseFloat(a),y=parseFloat(b);return !isNaN(x)&&!isNaN(y)&&/^-?[\d.]+$/.test(a)&&Math.abs(x-y)<1e-9}
+function eqHtml(line){
+  return line.split("\n").map(r=>`<div class="eq">${r.replace(/\[([^\]]*)\]/g,(m,a)=>`<input type="text" inputmode="decimal" autocomplete="off" data-a="${esc(a)}" aria-label="答えを入れる">`)}</div>`).join("");
+}
+function stepHtml(s,j){
+  return `<div class="step${j?" lock":""}" data-s="${j}"><div class="sq"><b>${j+1})</b> ${esc(s.ask)}</div><div class="how" data-find="${s.find||""}">💡 ${esc(s.how||"")}${s.find?`<div class="triw-s">${triWidget(s.find)}</div>`:""}</div>${eqHtml(s.line)}<div class="sbtn"><button class="btn fill" data-act="chk">判定</button><button class="btn ghost" data-act="hint">ヒント</button><button class="btn ghost" data-act="show">答えを見る</button><span class="ansbadge">✔ できた！</span></div></div>`;
+}
+function calcView(u){
+  return head(u)+`<div class="catch">問題を、<b>1つずつ段階</b>に分けて解きます。□に数字を入れて「判定」。わからないときは「ヒント」（${C.tri.name}も出ます）、それでもだめなら「答えを見る」。各問題の「${C.fab}」で、いつでも${C.tri.name}が見られます。</div>`+
+  u.calc.map((p,i)=>`<section class="prob${done.has(u.no+"-"+i)?" done":""}" data-p="${i}"><div class="phead"><h3>問${i+1}　${esc(p.t)}</h3><button class="btn ohm" data-act="ohm">${C.fab}</button></div><figure class="fig" style="margin:6px 0"><div>${p.fig||""}</div></figure><p class="given">${p.given}</p>${p.subs.map(stepHtml).join("")}<div class="pfoot">🎉 この問題はクリア！</div></section>`).join("");
+}
+function stepOk(stepEl,reveal){
+  const ins=[...stepEl.querySelectorAll("input[data-a]")];let all=true;
+  ins.forEach(i=>{if(reveal)i.value=i.dataset.a;const ok=same(i.value,i.dataset.a);i.classList.toggle("ok",ok);i.classList.toggle("ng",!ok&&i.value!=="");if(!ok)all=false});
+  if(all){stepEl.classList.add("solved");const nx=stepEl.nextElementSibling;
+    if(nx&&nx.classList.contains("step"))nx.classList.remove("lock");
+    else{const pr=stepEl.closest(".prob");pr.classList.add("done");done.add(UNITS[st.u].no+"-"+pr.dataset.p);store.set("done",[...done]);burst(stepEl)}
+    ins.forEach(i=>i.readOnly=true)}
+  return all;
+}
+function burst(el){const r=el.getBoundingClientRect();"🌙🎉✨⭐".split("").forEach((c,k)=>{const b=document.createElement("span");b.className="burst";b.textContent=c;b.style.left=(r.left+r.width/2)+"px";b.style.top=(r.top)+"px";b.style.setProperty("--dx",(k-1.5)*50+"px");b.style.setProperty("--dy","-70px");document.body.appendChild(b);setTimeout(()=>b.remove(),950)})}
+
+/* ----- 音声解説 ----- */
+let vo=null,voAudio=null;
+const voiceSrc=k=>typeof VOICE!=="undefined"&&VOICE[k]?URL.createObjectURL(new Blob([Uint8Array.from(atob(VOICE[k]),c=>c.charCodeAt(0))],{type:"audio/mpeg"})):`voice/${k}.mp3`;
+const SYN=window.speechSynthesis;
+function voStop(){if(voAudio){voAudio.onended=voAudio.onerror=null;voAudio.pause();voAudio=null}if(SYN)SYN.cancel();clearTimeout(voStop.t)}
+function voOpen(si){
+  const u=UNITS[st.u],s=u.secs[si];
+  vo={u:u.no,si,sents:sentences(s),i:-1,pops:[],play:true};
+  $("#vo").innerHTML=`<div class="voin"><div class="vohead"><h4>🔊 ${esc(s.h)}</h4><button class="btn fill" data-act="voclose">とじる</button></div><div class="vobar"><i id="vobar" style="width:0"></i></div><div class="vosub" id="vosub"></div><div class="voctl"><button class="btn" data-act="voprev">⏮ もどる</button><button class="btn fill" data-act="voplay" id="voplay">⏸ 一時停止</button><button class="btn" data-act="vonext">つぎへ ⏭</button></div><div class="vopops" id="vopops"></div>${s.sim?simHtml(s.sim):""}${figs(s)}${s.tbl||""}<p class="credit">音声：VOICEVOX:四国めたん　（音声ファイルがないときは、この端末の読み上げ機能を使います）</p></div>`;
+  $("#vo").classList.add("on");voGo(0);
+}
+function voClose(){voStop();simStop();$("#vo").classList.remove("on");vo=null}
+function voGo(i){
+  if(!vo)return;voStop();
+  if(i>=vo.sents.length){$("#vosub").innerHTML="🎉 おしまい。つぎは、ミニテストにちょうせんしよう！";$("#vobar").style.width="100%";vo.play=false;$("#voplay").textContent="▶ もう一度";vo.i=vo.sents.length;return}
+  i=Math.max(0,i);vo.i=i;const s=vo.sents[i];
+  $("#vosub").innerHTML=(s.label?`<span class="chip">${s.label}</span><br>`:"")+fmt(s.t);
+  $("#vobar").style.width=(i/vo.sents.length*100)+"%";
+  (s.t.match(/\[\[(.+?)\]\]|\(\((.+?)\)\)/g)||[]).forEach(m=>{const x=m.slice(2,-2).split("=");const k=x[1]||stripF(x[0]);if(TERMS[k]&&!vo.pops.includes(k)){vo.pops.push(k);const t=TERMS[k];$("#vopops").insertAdjacentHTML("afterbegin",`<div class="vopop"><b>${esc(k)}</b><small>${esc(t.r)}</small><p>${esc(short(t.d))}</p></div>`)}});
+  simCue(UNITS.find(u=>u.no===vo.u).secs[vo.si].sim,s.t);
+  if(vo.play)voSpeak(s,i);
+}
+function voSpeak(s,i){
+  const txt=sayText(s.t),next=()=>{if(vo&&vo.play)voGo(vo.i+1)};
+  const tts=()=>{
+    if(SYN&&window.SpeechSynthesisUtterance){const ut=new SpeechSynthesisUtterance(txt);ut.lang="ja-JP";ut.rate=.95;ut.onend=next;ut.onerror=()=>{voStop.t=setTimeout(next,Math.max(2000,txt.length*180))};SYN.cancel();SYN.speak(ut)}
+    else voStop.t=setTimeout(next,Math.max(2000,txt.length*180))};
+  const a=new Audio(voiceSrc(`${C.vp}${vo.u}_${vo.si}_${i}`));voAudio=a;
+  a.onended=next;a.onerror=()=>{if(voAudio===a){voAudio=null;tts()}};
+  const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{if(voAudio===a){voAudio=null;tts()}});
+}
+
+/* ----- 描画 ----- */
+function render(){
+  const u=UNITS[st.u];if(st.m==="calc"&&!(u.calc&&u.calc.length))st.m="flow";
+  renderTabs();
+  $("#view").innerHTML=st.m==="flow"?flow(u):st.m==="calc"?calcView(u):st.m==="quiz"?quizView():termsView();
+  document.title=`第${u.no}講 ${u.title}｜${C.title}｜江原予備校`;
+  document.body.classList.toggle("sheet",st.sheet&&st.m==="flow");
+  $("#fabSheet").classList.toggle("hide",st.m!=="flow");
+  $("#fabOhm").classList.toggle("hide",!(u.calc&&u.calc.length));
+  $("#fabSheet").textContent=st.sheet?"赤シート OFF":"赤シート ON";
+  document.querySelectorAll("[data-tri='1']").forEach(e=>e.outerHTML=triWidget(""));
+  history.replaceState(null,"","#u"+u.no+"-"+st.m);
+}
+
+/* 電流の合流・分流 インタラクティブ */
+function go(u,m){simStop();st.u=u;st.m=m;qz=null;render();window.scrollTo(0,0)}
+
+document.addEventListener("click",e=>{
+  const t=e.target,c=s=>t.closest(s);
+  let b;
+  if(b=c("[data-u]")){go(+b.dataset.u,st.m==="calc"&&!(UNITS[+b.dataset.u].calc||[]).length?"flow":st.m);return}
+  if(b=c("[data-m]")){go(st.u,b.dataset.m);return}
+  if(b=c(".wbc")){wbPick(c(".wb"),b);return}
+  if(b=c(".wbs")){wbPut(c(".wb"),b);return}
+  if(b=c("[data-act='wbcheck']")){wbCheck(c(".wb"));return}
+  if(b=c("[data-act='wbreset']")){wbReset(c(".wb"));return}
+  if(b=c("[data-hide]")){setTri(b.closest(".triw"),b.dataset.hide);return}
+  if(b=c(".tri text[data-l]")){setTri(c(".triw"),b.dataset.l);return}
+  if(b=c(".rs,.gl")){const k=b.dataset.k;if(document.body.classList.contains("sheet")&&b.classList.contains("rs")&&!b.classList.contains("open")){b.classList.add("open");return}if(c("#vosub"))return;popTerm(k);return}
+  if(b=c("[data-k]")){popTerm(b.dataset.k);return}
+  if(b=c("[data-mt]")){const [k,j]=b.dataset.mt.split(":").map(Number),x=mt.items[k];if(x.ans==null){x.ans=x.ch[j];miniRender()}return}
+  if(b=c("[data-q]")){const x=qz.items[qz.i];if(x.ans==null){x.ans=x.ch[+b.dataset.q];$("#view").innerHTML=quizView()}return}
+  if(b=c("[data-act]")){
+    const a=b.dataset.act,u=UNITS[st.u];
+    if(a==="close")$("#pop").classList.remove("on");
+    else if(a==="ohm")openOhm();
+    else if(a==="mini")miniOpen(u,b.dataset.sec!=null?+b.dataset.sec:null);
+    else if(a==="qnext"){qz.i++;$("#view").innerHTML=quizView();window.scrollTo(0,0)}
+    else if(a==="qretry"){quizStart();$("#view").innerHTML=quizView()}
+    else if(a==="voice")voOpen(+b.dataset.sec);
+    else if(a==="voclose")voClose();
+    else if(a==="vonext")voGo(vo.i+1);
+    else if(a==="voprev")voGo(vo.i-1);
+    else if(a==="voplay"){if(vo.i>=vo.sents.length){vo.pops=[];$("#vopops").innerHTML="";vo.play=true;b.textContent="⏸ 一時停止";voGo(0)}else if(vo.play){vo.play=false;voStop();b.textContent="▶ つづき"}else{vo.play=true;b.textContent="⏸ 一時停止";voGo(vo.i)}}
+    else if(a==="chk"){const s=b.closest(".step"),ok=stepOk(s,false);if(!ok)toast("赤い□を見なおそう。ヒントも使えます")}
+    else if(a==="hint"){b.closest(".step").querySelector(".how").classList.toggle("on")}
+    else if(a==="show"){stepOk(b.closest(".step"),true);b.closest(".step").querySelector(".how").classList.add("on")}
+    return}
+  if(t.id==="pop")$("#pop").classList.remove("on");
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Enter"&&e.target.matches(".eq input")){const s=e.target.closest(".step"),ins=[...s.querySelectorAll("input")],i=ins.indexOf(e.target);if(i<ins.length-1)ins[i+1].focus();else s.querySelector("[data-act=chk]").click()}
+  if((e.key==="Enter"||e.key===" ")&&e.target.matches(".rs,.gl")){e.preventDefault();e.target.click()}
+  if(e.key==="Escape"){$("#pop").classList.remove("on");if(vo)voClose()}
+});
+$("#fabSheet").addEventListener("click",()=>{st.sheet=!st.sheet;if(!st.sheet)document.querySelectorAll(".rs.open").forEach(x=>x.classList.remove("open"));render()});
+if($("#fabOhm")){if(!C.ohm)$("#fabOhm").style.display="none";$("#fabOhm").textContent=C.fab;$("#fabOhm").addEventListener("click",openOhm)}
+render();
+
+
+</script></body></html>
